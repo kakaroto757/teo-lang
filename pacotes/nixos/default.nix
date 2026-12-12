@@ -2,7 +2,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "teo-lang";
-  version = "1.3.1";
+  version = "1.3.2";
 
   # Quando usado via flake deste repo, a fonte é a raiz do checkout.
   src = ../..;

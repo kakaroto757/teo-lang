@@ -202,7 +202,7 @@ python ~/teo/teo_code.py                  # abre a IDE</code></pre>
     html: <p class="ficha"><strong>Onde usar:</strong> entradas de <code>ler:</code>/<code>web:</code> antes de comparar ou salvar.</p>
     html: <h3 id="calc">calc:</h3>
     html: <p class="ficha"><strong>O que faz:</strong> avalia expressão matemática com soma, subtração, multiplicação, divisão, divisão inteira (<code>//</code>), resto (<code>%</code>), potência (<code>**</code> ou <code>^</code>), parênteses e funções <code>raiz(x)</code>, <code>arredondar(x)</code>, <code>abs(x)</code> — de forma segura (whitelist via AST, sem execução arbitrária), trocando nomes de variáveis pelos valores numéricos.</p>
-    html: <p class="ficha"><strong>Como usar:</strong> <code>calc: (preco - desconto) / 2 -&gt; metade</code> · inline: <code>esc: calc: 10 + 5 * 2</code> · em condição: <code>se: calc: preco - desconto &gt; 0</code></p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>calc: (preco - desconto) / 2 -&gt; metade</code> · com variáveis: <code>calc: 2 + yu -&gt; r</code> e <code>calc: yu + ziu -&gt; r</code> (espaços opcionais: <code>2+yu</code> também vale) · inline: <code>esc: calc: 10 + 5 * 2</code> · em condição: <code>se: calc: preco - desconto &gt; 0</code>. Dentro de um texto entre aspas só <code>{variavel}</code> interpola — comando inline vai fora das aspas (<code>esc: calc: ...</code>)</p>
     html: <p class="ficha"><strong>Onde usar:</strong> contas em var/esc/se, preços e médias em qualquer contexto.</p>
     html: <h2 id="6-arquivos-e-sistema-operacional-arch-linux">6. Arquivos e Sistema Operacional (Arch Linux)</h2>
     html: <h3 id="sal">sal:</h3>

@@ -316,7 +316,7 @@ Cada comando tem uma ficha com três campos: **O que faz**, **Como usar**, **Ond
 
 ### `calc:`
 - **O que faz:** avalia expressão matemática com soma, subtração, multiplicação, divisão, divisão inteira (`//`), resto (`%`), potência (`**` ou `^`), parênteses e funções `raiz(x)`, `arredondar(x)`, `abs(x)` — de forma segura (whitelist via AST, sem execução arbitrária), trocando nomes de variáveis pelos valores numéricos.
-- **Como usar:** `calc: (preco - desconto) / 2 -> metade` · inline: `esc: calc: 10 + 5 * 2` · em condição: `se: calc: preco - desconto > 0`
+- **Como usar:** `calc: (preco - desconto) / 2 -> metade` · com variáveis: `calc: 2 + yu -> r` e `calc: yu + ziu -> r` (espaços opcionais: `2+yu` também vale) · inline: `esc: calc: 10 + 5 * 2` · em condição: `se: calc: preco - desconto > 0`. Dentro de um texto entre aspas só `{variavel}` interpola — comando inline vai fora das aspas (`esc: calc: ...`)
 - **Onde usar:** contas em var/esc/se, preços e médias em qualquer contexto.
 
 ## 6. Arquivos e Sistema Operacional (Arch Linux)

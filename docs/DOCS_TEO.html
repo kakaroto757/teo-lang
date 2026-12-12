@@ -78,7 +78,7 @@ hr { border: none; border-top: 1px solid #e3e3e3; margin: 28px 0; }
 <body>
 <header class="topo">
   <div class="logo"><span class="bola">T</span> Téo
-    <small>v1.2.0</small></div>
+    <small>v1.3.2</small></div>
   <nav>
     <a href="#parte-1-sobre-a-teo-visao-geral-e-arquitetura">Visão geral</a>
     <a href="#parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">Biblioteca padrão</a>
@@ -372,7 +372,7 @@ python ~/teo/teo_code.py                  # abre a IDE</code></pre>
 <h3 id="limpar-texto">limpar_texto:<a class="ancora" href="#limpar-texto">#</a></h3>
 <ul class="ficha"><li><strong>O que faz:</strong> remove espaços em branco extras das pontas do texto (<code>.strip()</code> do Python).</li><li><strong>Como usar:</strong> <code>limpar_texto: entrada -&gt; entrada_limpa</code></li><li><strong>Onde usar:</strong> entradas de <code>ler:</code>/<code>web:</code> antes de comparar ou salvar.</li></ul>
 <h3 id="calc">calc:<a class="ancora" href="#calc">#</a></h3>
-<ul class="ficha"><li><strong>O que faz:</strong> avalia expressão matemática com soma, subtração, multiplicação, divisão, divisão inteira (<code>//</code>), resto (<code>%</code>), potência (<code>**</code> ou <code>^</code>), parênteses e funções <code>raiz(x)</code>, <code>arredondar(x)</code>, <code>abs(x)</code> — de forma segura (whitelist via AST, sem execução arbitrária), trocando nomes de variáveis pelos valores numéricos.</li><li><strong>Como usar:</strong> <code>calc: (preco - desconto) / 2 -&gt; metade</code> · inline: <code>esc: calc: 10 + 5 * 2</code> · em condição: <code>se: calc: preco - desconto &gt; 0</code></li><li><strong>Onde usar:</strong> contas em var/esc/se, preços e médias em qualquer contexto.</li></ul>
+<ul class="ficha"><li><strong>O que faz:</strong> avalia expressão matemática com soma, subtração, multiplicação, divisão, divisão inteira (<code>//</code>), resto (<code>%</code>), potência (<code>**</code> ou <code>^</code>), parênteses e funções <code>raiz(x)</code>, <code>arredondar(x)</code>, <code>abs(x)</code> — de forma segura (whitelist via AST, sem execução arbitrária), trocando nomes de variáveis pelos valores numéricos.</li><li><strong>Como usar:</strong> <code>calc: (preco - desconto) / 2 -&gt; metade</code> · com variáveis: <code>calc: 2 + yu -&gt; r</code> e <code>calc: yu + ziu -&gt; r</code> (espaços opcionais: <code>2+yu</code> também vale) · inline: <code>esc: calc: 10 + 5 * 2</code> · em condição: <code>se: calc: preco - desconto &gt; 0</code>. Dentro de um texto entre aspas só <code>{variavel}</code> interpola — comando inline vai fora das aspas (<code>esc: calc: ...</code>)</li><li><strong>Onde usar:</strong> contas em var/esc/se, preços e médias em qualquer contexto.</li></ul>
 <h2 id="6-arquivos-e-sistema-operacional-arch-linux">6. Arquivos e Sistema Operacional (Arch Linux)<a class="ancora" href="#6-arquivos-e-sistema-operacional-arch-linux">#</a></h2>
 <h3 id="sal">sal:<a class="ancora" href="#sal">#</a></h3>
 <ul class="ficha"><li><strong>O que faz:</strong> acrescenta uma linha ao arquivo (cria se não existir).</li><li><strong>Como usar:</strong> <code>sal: &quot;log.txt&quot; &lt;- texto_ou_var</code></li><li><strong>Onde usar:</strong> logs, registros de eventos e listas simples.</li></ul>

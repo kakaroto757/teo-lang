@@ -1,5 +1,5 @@
 Name:           teo-lang
-Version:        1.3.1
+Version:        1.3.2
 Release:        1%{?dist}
 Summary:        Linguagem de programação direta + TEO CODE (IDE)
 License:        MIT
@@ -37,5 +37,8 @@ install -Dm644 imagens/teo-logo.png %{buildroot}/usr/share/pixmaps/teocode.png
 %doc README.md
 
 %changelog
+* Sat Dec 12 2026 kakaroto757 - 1.3.2-1
+- Docs atualizados; pacotes regenerados
+
 * Sat Dec 12 2026 kakaroto757 - 1.3.1-1
 - Pacote inicial (Fedora; openSUSE usa a variante em pacotes/opensuse/)

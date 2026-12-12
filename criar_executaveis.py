@@ -30,7 +30,7 @@ import zipfile
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(RAIZ, "dist")
-VERSAO = "1.3.1"
+VERSAO = "1.3.2"
 
 MODULOS = ["teo.py", "mod_auto.py", "mod_debug.py", "mod_iot.py",
            "mod_plataforma.py", "mod_serv.py", "mod_ui.py"]
