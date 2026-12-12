@@ -1,0 +1,13 @@
+Servidor web instantâneo do Téo
+As rotas são declaradas depois do servidor, e o Téo liga tudo no final.
+
+var: porta = 8080
+serv: porta
+
+rota: "/" -> "<h1>Servidor Téo Online!</h1><p>Bem-vindo ao Arch Linux.</p>"
+rota: "/ola" -> "<h2>Olá, mundo!</h2><p>Esta rota também é Téo.</p>"
+rota_arq: "/foto" -> foto.png
+
+esc tel: "Abra http://localhost:8080 no navegador."
+esc tel: "A rota /foto entrega a imagem foto.png."
+esc tel: "Pare o servidor com Ctrl+C."

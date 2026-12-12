@@ -1,0 +1,23 @@
+Churrasco do ESP32: a placa (simulada, sem hardware) mostra o recado no OLED,
+acende a matriz, mede a temperatura, gira o servo da grelha e apita quando a carne está pronta.
+Troque "simulador" pelo IP da sua placa (192.168.x.x) para rodar de verdade.
+
+placa: "simulador"
+conectar_placa: "local"
+
+oled_limpar:
+oled_pos: 0, 0
+oled: "CHURRASCO"
+oled: "temperatura da grelha" -> ignorado
+temperatura: -> temp
+esc: temp
+umidade: -> umid
+distancia: -> dist
+pixel: 0, 0, 255, 0, 0
+pixel: 1, 0, 255, 128, 0
+pixel: 2, 0, 255, 200, 0
+matriz: "111/101/111", 255, 80, 0
+servo: "D14", 45
+buzzer: "D25", 880, 300
+status_placa: -> st
+esc: st

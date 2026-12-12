@@ -1,0 +1,31 @@
+Bem-vindo ao cofre do Téo
+Este exemplo mostra variáveis, entrada, condições, laços e uma função.
+Repare que as linhas sem comando são comentários naturais.
+
+var: senha_correta = "1234"
+var: tentativas = 0
+var: liberado = 0
+
+func: mostrar_bloqueio
+    esc tel: "Muitas tentativas. O cofre travou."
+    esc tel: "Chame o administrador do sistema."
+    var: liberado = 1
+fim
+
+rep: enquanto liberado == 0
+    ler: "Digite a senha: " -> tentativa
+    var: tentativas = tentativas + 1
+
+    se: tentativa == senha_correta
+        esc tel: "Acesso liberado!"
+        esc tel: "Mensagem secreta: o café é nosso."
+        var: liberado = 1
+    senao:
+        esc tel: "Senha errada. Tente de novo."
+        se: tentativas >= 3
+            mostrar_bloqueio
+        fim
+    fim
+fim
+
+esc tel: "Fim do programa."

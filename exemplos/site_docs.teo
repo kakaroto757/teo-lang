@@ -1,0 +1,550 @@
+Site de documentação da linguagem Téo
+Gerado a partir do DOCS_TEO.md por gerar_site_docs.py - nao editar a mao.
+
+site: "Documentação Téo" porta=8084
+
+front:
+    titulo: "Documentação da Linguagem Téo"
+    texto: "Guia completo da Téo. Use o menu abaixo ou Ctrl+F para buscar um comando."
+    html: <style>main{width:min(940px,95vw);align-items:stretch}h2{color:#c678dd;border-bottom:1px solid #30363d;padding-bottom:6px}h3{color:#56b6c2;margin-top:22px}code{background:#0d1117;padding:1px 6px;border-radius:6px;color:#e5c07b}pre{background:#0d1117;padding:12px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0;color:#cdd6f4}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:#9da7b3;text-decoration:none;border:1px solid #30363d;padding:4px 10px;border-radius:999px;font-size:.85rem}nav a:hover{color:#fff;border-color:#2ea043}.ficha{margin:2px 0;color:#c9d4e3}blockquote{border-left:3px solid #e5c07b;margin:0;padding-left:12px}</style>
+    html: <nav><a href="#parte-1-sobre-a-teo-visao-geral-e-arquitetura">PARTE 1: SOBRE A TÉO (VISÃO GERAL E ARQUITETURA)</a><a href="#1-arquitetura-e-execucao">1. Arquitetura e Execução</a><a href="#2-escalabilidade-e-desempenho">2. Escalabilidade e Desempenho</a><a href="#3-vantagens-e-ecossistema">3. Vantagens e Ecossistema</a><a href="#4-recursos-oficiais">4. Recursos Oficiais</a><a href="#parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">PARTE 2: BIBLIOTECA PADRÃO (CATÁLOGO COMPLETO POR TIPO DE COMANDO)</a><a href="#1-nucleo-e-memoria">1. Núcleo e Memória</a><a href="#2-controle-de-fluxo-e-funcoes">2. Controle de Fluxo e Funções</a><a href="#3-terminal-entrada-e-tempo">3. Terminal, Entrada e Tempo</a><a href="#4-banco-de-dados-nativo-sqlite">4. Banco de Dados Nativo (SQLite)</a><a href="#5-criptografia-e-texto">5. Criptografia e Texto</a><a href="#6-arquivos-e-sistema-operacional-arch-linux">6. Arquivos e Sistema Operacional (Arch Linux)</a><a href="#7-web-full-stack-e-servidores-http">7. Web Full-Stack e Servidores HTTP</a><a href="#8-interface-grafica-desktop-gui">8. Interface Gráfica Desktop (GUI)</a><a href="#9-automacao-de-desktop-e-bots">9. Automação de Desktop e Bots</a><a href="#10-metaprogramacao-e-historico">10. Metaprogramação e Histórico</a><a href="#12-listas-erros-e-json">12. Listas, Erros e JSON</a><a href="#13-admin-living-off-the-land-lotl">13. Admin &amp; Living off the Land (LotL)</a><a href="#16-iot-esp32-placa-fisica-ou-simulador">16. IoT / ESP32 (placa física ou simulador)</a></nav>
+    botao: "Que horas são no servidor?" -> ver_horas
+    html: <h2 id="parte-1-sobre-a-teo-visao-geral-e-arquitetura">PARTE 1: SOBRE A TÉO (VISÃO GERAL E ARQUITETURA)</h2>
+    html: <p>A Téo é uma linguagem de programação de <strong>tipagem dinâmica e flexível</strong>, <strong>multiparadigma</strong> (imperativa, orientada a fluxo direto, orientada a eventos web/UI e com suporte a metaprogramação), projetada para eliminar a burocracia sintática e permitir criar aplicações completas — de scripts de terminal e automações a servidores web full-stack, bancos de dados e integrações 3D — em um único arquivo <code>.teo</code>.</p>
+    html: <p>Regra de ouro da linguagem: <strong>zero burocracia</strong>. Toda tarefa é expressa como <code>comando: argumento</code>, sem imports manuais e sem dezenas de linhas de configuração.</p>
+    html: <pre><code>var: criador = &quot;Davi&quot;
+esc: &quot;Linguagem criada por {criador}!&quot;</code></pre>
+    html: <h2 id="1-arquitetura-e-execucao">1. Arquitetura e Execução</h2>
+    html: <p class="ficha"><strong>Como o código roda:</strong> a Téo é interpretada linha a linha por um motor modular escrito em</p>
+    html: <p>Python (<code>teo.py</code> + <code>mod_ui.py</code>, <code>mod_serv.py</code>, <code>mod_auto.py</code>, <code>mod_debug.py</code>), garantindo inicialização instantânea, sem etapa de compilação, portabilidade total em ambientes Linux/Arch e execução imediata via IDE dedicada (<strong>Téo Code</strong>, <code>teo_code.py</code>).</p>
+    html: <p class="ficha"><strong>Modelo de concorrência e I/O:</strong> <strong>síncrona por padrão</strong> nas operações de linha de comando</p>
+    html: <p>e banco de dados (um comando termina antes do próximo começar), mas <strong>bisíncrona</strong>: os comandos <code>assinc:</code>/<code>sinc:</code> permitem rodar qualquer comando ou bloco em segundo plano (<code>threading</code>), e <code>termine:</code> espera todas as tarefas pendentes. Servidores HTTP são não-bloqueantes por requisição (<code>ThreadingHTTPServer</code>), tarefas agendadas (<code>cada:</code>) e reprodução de mídia (<code>som:</code>) rodam em threads/processos separados, e bots fazem polling (<code>bot_tel:</code>).</p>
+    html: <p class="ficha"><strong>Gerenciamento de memória:</strong> automático, via tabela de símbolos em memória (dicionário de</p>
+    html: <p>escopo global compartilhado por todas as funções) e histórico de execução (<code>remet</code>), apoiado pelo coletor de lixo (garbage collector) nativo do runtime Python.</p>
+    html: <h2 id="2-escalabilidade-e-desempenho">2. Escalabilidade e Desempenho</h2>
+    html: <p class="ficha"><strong>Uso de recursos:</strong> baixíssimo consumo de memória em repouso, delegando operações pesadas</p>
+    html: <p>para bibliotecas nativas em C do sistema — <code>SQLite</code> para banco de dados, <code>hashlib</code> para SHA-256, <code>Tkinter/Pillow</code> para renderização gráfica e <code>xdotool</code>/<code>scrot</code> para automação do sistema operacional.</p>
+    html: <p class="ficha"><strong>Segurança e previsibilidade:</strong> igualdade flexível inteligente (<code>1234 == &quot;1234&quot;</code> vale</p>
+    html: <p>como verdadeiro), comentários naturais seguros (qualquer linha não reconhecida como comando válido é ignorada sem quebrar o fluxo), criptografia nativa (<code>crip:</code>) e defesa ativa de rede com bloqueio de IP (<code>bloq:</code>).</p>
+    html: <h2 id="3-vantagens-e-ecossistema">3. Vantagens e Ecossistema</h2>
+    html: <p class="ficha"><strong>Sintaxe e produtividade:</strong> sintaxe ultra-compacta baseada em <code>comando: argumento</code>,</p>
+    html: <p>operadores visuais de fluxo (<code>-&gt;</code> e <code>&lt;-</code>), interpolação de variáveis em strings (<code>{variavel}</code>), encadeamento de comandos na mesma linha (*inline*) e memória automática de comandos anteriores (<code>remet</code>).</p>
+    html: <p class="ficha"><strong>Sistema de módulos:</strong> modularização nativa baseada em arquivos <code>.teo</code> através do comando</p>
+    html: <p><code>rodar: &quot;arquivo.teo&quot;</code>, além de expansão léxica em tempo de execução com <code>macro:</code> e <code>exec:</code>.</p>
+    html: <p class="ficha"><strong>Biblioteca padrão (Standard Library):</strong> já vem equipada nativamente com módulos</p>
+    html: <p>integrados para terminal, SQLite, criptografia SHA-256, manipulação de arquivos, servidor HTTP full-stack (<code>front:</code>/<code>back:</code>), GUI desktop, bots (Discord/Telegram) e automação de desktop.</p>
+    html: <h2 id="4-recursos-oficiais">4. Recursos Oficiais</h2>
+    html: <p class="ficha"><strong>Site e documentação:</strong> <code>~/teo/docs/DOCS_TEO.md</code> (Documentação Local Oficial)</p>
+    html: <p class="ficha"><strong>Repositório oficial:</strong> estrutura pronta para publicação no GitHub (<code>github.com/&lt;seu-usuario&gt;/teo-lang</code>)</p>
+    html: <p class="ficha"><strong>IDE e executor:</strong> Téo Code (<code>teo_code.py</code>) e motor <code>teo</code> (<code>~/teo/teo.py</code>)</p>
+    html: <p class="ficha"><strong>Suporte a Python no TEO CODE:</strong> o explorador lista <code>.py</code>, com destaque de sintaxe Python (palavras-chave, strings, comentários), ghost text de palavras-chave/builtins e F5 executando o <code>.py</code> direto no terminal integrado — dá para editar e testar o próprio <code>teo.py</code>/<code>teo_code.py</code> por dentro do editor.</p>
+    html: <p class="ficha"><strong>Portabilidade Linux/Windows:</strong> instaladores <code>instalar_linux.sh</code> (detecta pacman/apt/dnf/zypper/xbps/apk e usa os nomes de pacote de cada distro) e <code>instalar_windows.bat</code> (aceita o lançador <code>py</code> ou <code>python</code>), terminal do Téo Code por pipes no Windows, áudio/notificação nativos por sistema e <code>--build</code> multiplataforma (zipapp no Linux; <code>.exe</code> via PyInstaller ou <code>.pyz</code>+<code>.bat</code> no Windows). Detalhes em <code>PORTABILIDADE.md</code>.</p>
+    html: <pre><code>python ~/teo/teo.py arquivo.teo          # roda direto
+python ~/teo/teo.py --depurar arquivo.teo # depurador de terminal
+python ~/teo/teo_code.py                  # abre a IDE</code></pre>
+    html: <h2 id="parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">PARTE 2: BIBLIOTECA PADRÃO (CATÁLOGO COMPLETO POR TIPO DE COMANDO)</h2>
+    html: <p>Cada comando tem uma ficha com três campos: <strong>O que faz</strong>, <strong>Como usar</strong>, <strong>Onde usar</strong>.</p>
+    html: <h2 id="1-nucleo-e-memoria">1. Núcleo e Memória</h2>
+    html: <h3 id="var">var:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria ou atualiza uma variável (texto, número, lista ou resultado de expressão/inline).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> três formas equivalentes (desde a v1.0.3): <code>var: nome = valor</code> — ex.: <code>var: idade = 19</code>; <code>var: nome &lt;- valor</code> (<code>&lt;-</code> como sinônimo de <code>=</code>); e <code>var: valor -&gt; nome</code> (invertida, consistente com <code>ler: ... -&gt; nome</code> — ex.: <code>var: 19 -&gt; idade</code>)</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> qualquer lugar; variáveis são globais e compartilhadas por funções, <code>exec:</code> e <code>rodar:</code>.</p>
+    html: <h3 id="variavel-interpolacao">{variavel} (interpolação)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> dentro de uma string <code>&quot;...&quot;</code>, troca <code>{nome}</code> pelo valor atual da variável.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>esc: &quot;Olá, {nome}!&quot;</code> — aceita também remet: <code>&quot;{ocu: s1 remet}&quot;</code>.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> qualquer comando que receba texto (<code>esc:</code>, <code>not:</code>, <code>sal:</code>, <code>responder:</code>, <code>titulo:</code>...).</p>
+    html: <h3 id="operador-de-fluxo-de-saida">-&gt; (operador de fluxo de saída)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> envia um valor para uma variável de destino ou marca a função chamada por um botão/botão web.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ler: &quot;Nome: &quot; -&gt; nome</code> · <code>ale: 1..100 -&gt; codigo</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> terminal, banco de dados, web (<code>campo:</code>/<code>botao:</code>), bots (<code>resp:</code>).</p>
+    html: <h3 id="operador-de-fluxo-de-entrada">&lt;- (operador de fluxo de entrada)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> grava um valor em um destino (arquivo, banco de dados ou sessão).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>sal: &quot;log.txt&quot; &lt;- texto</code> · <code>gravar: &quot;usuarios&quot;, user &lt;- hash</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> arquivos, SQLite, sessões web (<code>ses:</code>), webhooks (<code>whk:</code>).</p>
+    html: <h3 id="comentarios-naturais">Comentários naturais</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> qualquer linha sem comando válido, sem <code>fim</code> e sem nome de função já definida é ignorada como comentário (não usa <code>#</code> nem <code>//</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> escreva texto livre em qualquer linha.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> documentação inline em qualquer arquivo <code>.teo</code>.</p>
+    html: <h2 id="2-controle-de-fluxo-e-funcoes">2. Controle de Fluxo e Funções</h2>
+    html: <h3 id="se">se:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> inicia bloco condicional; a condição aceita comparações flexíveis (<code>1234 == &quot;1234&quot;</code>), <code>contem(...)</code> e referências <code>remet</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong></p>
+    html: <p>``<code>teo se: senha == &quot;1234&quot; esc: &quot;liberado&quot; fim </code>``</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> terminal, <code>back:</code> de sites, automações e bots.</p>
+    html: <h3 id="senao">senao:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> bloco alternativo executado quando o <code>se:</code> anterior é falso.</p>
+    html: <p class="ficha"><strong>Como usar:</strong></p>
+    html: <p>``<code>teo se: x &gt; 10 esc: &quot;maior&quot; senao: esc: &quot;menor ou igual&quot; fim </code>``</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> junto com <code>se:</code> em qualquer contexto.</p>
+    html: <h3 id="rep-contagem-e-enquanto">rep: (contagem e enquanto)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> repete o bloco N vezes ou enquanto uma condição for verdadeira.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>rep: 3 ... fim</code> ou <code>rep: enquanto tentativas &lt; 3 ... fim</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> loops de terminal, automação e servidores.</p>
+    html: <h3 id="func">func:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> define uma função reutilizável, sem parâmetros formais; usa as variáveis globais.</p>
+    html: <p class="ficha"><strong>Como usar:</strong></p>
+    html: <p>``<code>teo func: saudar esc: &quot;olá&quot; fim saudar </code>``</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> base de botões (<code>bot:</code>/<code>botao:</code>), rotas <code>api:</code>, bots Telegram (<code>resp:</code>) e <code>cada:</code>.</p>
+    html: <h3 id="fim">fim</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> fecha qualquer bloco aberto (<code>se:</code>, <code>senao:</code>, <code>rep:</code>, <code>func:</code>, <code>front:</code>, <code>back:</code>, <code>assinc:</code>...).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> palavra sozinha na linha.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> fim de todos os blocos.</p>
+    html: <h3 id="se-acertar-se-errar">se acertar: / se errar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> executa uma linha ou bloco conforme o resultado do <strong>último</strong> <code>se:</code> avaliado.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>se acertar: esc: &quot;ok&quot;</code> ou em bloco até <code>fim</code>.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> fluxos de login/validação logo após um <code>se:</code> (ex.: <code>exemplos/login.teo</code>).</p>
+    html: <h3 id="assinc-sinc-termine-bisincrono">assinc: / sinc: / termine: (bisíncrono)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> <code>assinc:</code> roda o comando ou bloco em segundo plano (thread) sem travar o programa; <code>sinc:</code> força o modo síncrono explícito; <code>termine:</code> espera todas as tarefas <code>assinc:</code> pendentes.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>assinc: esp: 2</code> ou bloco <code>assinc: ... fim</code>; ao final, <code>termine:</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> esperas, downloads e tarefas demoradas sem bloquear o fluxo principal.</p>
+    html: <h2 id="3-terminal-entrada-e-tempo">3. Terminal, Entrada e Tempo</h2>
+    html: <h3 id="esc">esc:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> versão curta do print — escreve o valor no terminal.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>esc: &quot;texto&quot;</code> ou <code>esc: variavel</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> terminal; no <code>front:</code> de um site vira parágrafo <code>&lt;p&gt;</code>.</p>
+    html: <h3 id="esc-tel">esc tel:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> escreve no terminal (mesmo efeito do <code>esc:</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>esc tel: &quot;bem vindo {user}!&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> terminal e logs do servidor no <code>back:</code>.</p>
+    html: <h3 id="ler">ler:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lê uma linha digitada do teclado e guarda na variável.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ler: &quot;Nome: &quot; -&gt; nome</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> programas interativos de terminal.</p>
+    html: <h3 id="ocu">ocu:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lê uma senha oculta (nada é exibido ao digitar) via <code>getpass</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ocu: &quot;Senha: &quot; -&gt; senha</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> logins e cadastros no terminal.</p>
+    html: <h3 id="lim">lim:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> limpa a tela do terminal.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>lim:</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> abertura de programas interativos de terminal.</p>
+    html: <h3 id="esp">esp:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> pausa o programa por X segundos.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>esp: 2</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> qualquer contexto síncrono (<code>assinc: esp: ...</code> pausa só a thread).</p>
+    html: <h3 id="ale">ale:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> sorteia um número inteiro aleatório no intervalo informado.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ale: 1000..9999 -&gt; codigo</code> ou inline <code>esc: ale: 1..100</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> códigos de verificação e sorteios.</p>
+    html: <h3 id="horas">horas:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> mostra a hora atual; com formato customizado (<code>%H:%M:%S</code> etc.) ou guardando em variável. No <code>front:</code> vira relógio ao vivo no navegador.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>horas:</code> · <code>horas: &quot;%H:%M&quot;</code> · <code>horas: -&gt; agora</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> terminal, <code>back:</code> (hora do servidor via <code>responder:</code>) e <code>front:</code> (relógio JS).</p>
+    html: <h3 id="data">data:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> mostra/guarda a data atual (padrão <code>dd/mm/aaaa</code>, formato <code>%d/%m/%Y</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>data:</code> · <code>data: -&gt; hoje</code> · <code>data: &quot;%Y-%m-%d&quot; -&gt; iso</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> logs, registros com carimbo de data, telas web.</p>
+    html: <h3 id="true-false-literais">true / false (literais)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> valores booleanos; os apelidos <code>verdadeiro</code>/<code>falso</code> também valem.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>var: ligado = true</code> · <code>se: ligado == true</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> variáveis, condições e retorno de comandos em qualquer contexto.</p>
+    html: <h2 id="4-banco-de-dados-nativo-sqlite">4. Banco de Dados Nativo (SQLite)</h2>
+    html: <h3 id="banco">banco:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> abre (ou cria) um banco SQLite no arquivo indicado.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>banco: &quot;davi.db&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> antes de <code>gravar:</code>/<code>buscar:</code>, em terminal e no <code>back:</code> de sites.</p>
+    html: <h3 id="gravar">gravar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria a tabela (<code>chave TEXT PRIMARY KEY, valor TEXT</code>) se não existir e salva/atualiza o registro. Aceita inline: <code>gravar: &quot;usuarios&quot;, user &lt;- crip: s_cad</code></p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>gravar: &quot;tabela&quot;, chave &lt;- valor</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> cadastros e configurações persistentes.</p>
+    html: <h3 id="buscar">buscar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> busca o valor da chave na tabela e guarda na variável (<code>&quot;&quot;</code> se não existir). Aceita inline: <code>buscar: &quot;usuarios&quot;, &quot;davi&quot;</code></p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>buscar: &quot;usuarios&quot;, user -&gt; hash_salvo</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> login, recuperação de configurações, memória entre sessões.</p>
+    html: <h2 id="5-criptografia-e-texto">5. Criptografia e Texto</h2>
+    html: <h3 id="crip">crip:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> gera o hash SHA-256 irreversível do texto/senha.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>crip: senha -&gt; hash</code> ou inline <code>esc: crip: &quot;1234&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> senhas em banco de dados (nunca grave senha pura), tokens e checksums.</p>
+    html: <h3 id="juntar">juntar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> concatena duas ou mais partes separadas por vírgula.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>juntar: &quot;a&quot;, nome, &quot;!&quot; -&gt; frase</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> montar textos, URLs, mensagens e caminhos de arquivo.</p>
+    html: <h3 id="contem">contem:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> verifica se um texto contém uma substring; imprime <code>verdadeiro</code>/<code>falso</code>, e dentro de <code>se:</code> funciona como função booleana.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>contem: mensagem, &quot;erro&quot;</code> ou <code>se: contem(mensagem, &quot;erro&quot;)</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> filtros de texto, checagem de respostas e logs.</p>
+    html: <h3 id="maiusculo-minusculo">maiusculo: / minusculo:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> converte o texto para maiúsculas/minúsculas; sem <code>-&gt;</code> imprime, com <code>-&gt;</code> guarda na variável. Também funciona inline.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>maiusculo: nome -&gt; gritando</code> · <code>esc: minusculo: &quot;ABC&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> padronizar entradas do usuário, títulos e comparações sem diferenciar caixa.</p>
+    html: <h3 id="tamanho">tamanho:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> conta quantos caracteres (ou itens de uma lista) tem o valor; sem <code>-&gt;</code> imprime o número.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>tamanho: senha -&gt; quantas</code> · <code>esc: tamanho: &quot;abc&quot;</code> → <code>3</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> validar tamanho de senhas/textos e limitar entradas.</p>
+    html: <h3 id="dividir">dividir:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> quebra um texto num separador e guarda uma <strong>lista</strong> na variável; sem separador, quebra por espaços. Vírgulas dentro de aspas não separam os argumentos.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>dividir: &quot;a,b,c&quot;, &quot;,&quot; -&gt; partes</code> · <code>dividir: frase -&gt; palavras</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> processar listas CSV, comandos digitados e respostas longas.</p>
+    html: <h3 id="substituir">substituir:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> troca todas as ocorrências de um trecho por outro no texto.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>substituir: texto, &quot;erro&quot;, &quot;ok&quot; -&gt; corrigido</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> limpar textos, trocar nomes/placeholders e gerar saídas formatadas.</p>
+    html: <h3 id="fatiar">fatiar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> corta um trecho do texto (<code>inicio</code> até <code>fim</code>, igual ao Python; índices negativos contam do fim).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>fatiar: &quot;abcdef&quot;, 1, 4 -&gt; trecho</code> → <code>&quot;bcd&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> prefixos, códigos de verificação, máscaras e resumos.</p>
+    html: <h3 id="trocar-apelido-de-substituir">trocar: (apelido de substituir:)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> substitui todas as ocorrências de um trecho por outro.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>trocar: texto, &quot;erro&quot;, &quot;ok&quot; -&gt; corrigido</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> limpar textos e trocar placeholders; mesmo comportamento de <code>substituir:</code>.</p>
+    html: <h3 id="cortar-apelido-de-dividir">cortar: (apelido de dividir:)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> divide o texto pelo separador e guarda uma lista na variável.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>cortar: texto, &quot;,&quot; -&gt; partes</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> CSV, comandos digitados e respostas separadas; mesmo comportamento de <code>dividir:</code>.</p>
+    html: <h3 id="maiuscula-minuscula-apelidos-de-maiusculo-minusculo">maiuscula: / minuscula: (apelidos de maiusculo:/minusculo:)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> converte o texto inteiro para maiúsculas/minúsculas.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>maiuscula: nome -&gt; gritando</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> padronizar entradas; mesmo comportamento de <code>maiusculo:</code>/<code>minusculo:</code>.</p>
+    html: <h3 id="limpar-texto">limpar_texto:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> remove espaços em branco extras das pontas do texto (<code>.strip()</code> do Python).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>limpar_texto: entrada -&gt; entrada_limpa</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> entradas de <code>ler:</code>/<code>web:</code> antes de comparar ou salvar.</p>
+    html: <h3 id="calc">calc:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> avalia expressão matemática com soma, subtração, multiplicação, divisão, divisão inteira (<code>//</code>), resto (<code>%</code>), potência (<code>**</code> ou <code>^</code>), parênteses e funções <code>raiz(x)</code>, <code>arredondar(x)</code>, <code>abs(x)</code> — de forma segura (whitelist via AST, sem execução arbitrária), trocando nomes de variáveis pelos valores numéricos.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>calc: (preco - desconto) / 2 -&gt; metade</code> · inline: <code>esc: calc: 10 + 5 * 2</code> · em condição: <code>se: calc: preco - desconto &gt; 0</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> contas em var/esc/se, preços e médias em qualquer contexto.</p>
+    html: <h2 id="6-arquivos-e-sistema-operacional-arch-linux">6. Arquivos e Sistema Operacional (Arch Linux)</h2>
+    html: <h3 id="sal">sal:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> acrescenta uma linha ao arquivo (cria se não existir).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>sal: &quot;log.txt&quot; &lt;- texto_ou_var</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> logs, registros de eventos e listas simples.</p>
+    html: <h3 id="abr">abr:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lê o conteúdo inteiro do arquivo para a variável. Inline: <code>esc: abr: &quot;dados.txt&quot;</code></p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>abr: &quot;arquivo.txt&quot; -&gt; conteudo</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> carregar textos/configurações; caminhos relativos ficam ao lado do <code>.teo</code>.</p>
+    html: <h3 id="apa">apa:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> apaga o arquivo do disco (não reclama se ele não existir).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>apa: &quot;velho.txt&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> limpeza temporária e reinício de logs.</p>
+    html: <h3 id="not">not:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> envia notificação pop-up nativa do Linux (<code>notify-send</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>not: &quot;Alerta: servidor caiu&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> alertas de automações e programas em segundo plano.</p>
+    html: <h3 id="som">som:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> toca áudio em segundo plano sem travar o programa, via player do sistema (<code>mpv</code>, <code>ffplay</code>, <code>paplay</code>, <code>aplay</code> no Linux; <code>winsound</code>/MCI no Windows).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>som: &quot;alarme.mp3&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> alarmes, sons de UI e efeitos sonoros.</p>
+    html: <h3 id="sys">sys:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> executa qualquer comando direto no shell do Linux.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>sys: &quot;ls -la&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> automação de sistema, pacotes do Arch, scripts externos.</p>
+    html: <h2 id="7-web-full-stack-e-servidores-http">7. Web Full-Stack e Servidores HTTP</h2>
+    html: <h3 id="site">site:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> diretiva de topo que ativa o <strong>modo Web Full-Stack</strong>: compila o <code>front:</code> para HTML/CSS, sobe o servidor e abre o navegador. Porta padrão <code>8080</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>site: &quot;Nome do Site&quot; porta=8080</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> primeira linha de um arquivo de site (<code>.teo</code> completo).</p>
+    html: <h3 id="front">front:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> bloco da interface visual da página; vira HTML com tema escuro limpo.</p>
+    html: <p class="ficha"><strong>Como usar:</strong></p>
+    html: <p>``<code>teo front: titulo: &quot;Olá&quot; fim </code>``</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> telas de site (comandos: <code>titulo:</code>, <code>texto:</code>, <code>campo:</code>, <code>botao:</code>, <code>img:</code>, <code>sty:</code>, <code>esc:</code>, <code>bot:</code>, <code>horas:</code>).</p>
+    html: <h3 id="back">back:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> bloco da lógica do servidor; as <code>func:</code> dentro dele respondem aos botões do <code>front:</code> e às rotas <code>api:</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> comandos normais do Téo + <code>responder:</code>.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> login, banco de dados, regras de negócio do servidor.</p>
+    html: <h3 id="titulo">titulo:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> gera um <code>&lt;h1&gt;</code> na página.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>titulo: &quot;Bem-vindo&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro do <code>front:</code>.</p>
+    html: <h3 id="texto">texto:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> gera um parágrafo <code>&lt;p&gt;</code> na página.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>texto: &quot;Descrição do site&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro do <code>front:</code>.</p>
+    html: <h3 id="campo">campo:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria um <code>&lt;input&gt;</code>; se o texto tiver &quot;senha&quot;, vira <code>type=&quot;password&quot;</code> automaticamente.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>campo: &quot;Senha&quot; -&gt; senha</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> formulários do <code>front:</code> (os valores são enviados por <code>fetch()</code> POST).</p>
+    html: <h3 id="botao">botao:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria um <code>&lt;button&gt;</code> que envia os valores de todos os <code>campo:</code> (fetch POST) para <code>/api/&lt;funcao&gt;</code> e mostra a resposta na tela sem recarregar.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>botao: &quot;Entrar&quot; -&gt; entrar</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro do <code>front:</code>, chamando uma função do <code>back:</code>.</p>
+    html: <h3 id="responder">responder:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> devolve a resposta ao navegador — no modo <code>site:</code> como JSON <code>{&quot;resposta&quot;: ...}</code>; em rota de backend, detectando automaticamente HTML ou JSON e configurando o <code>Content-Type</code> certo.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>responder: &quot;Acesso liberado!&quot;</code> ou <code>responder: variavel</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro de funções do <code>back:</code> chamadas por <code>botao:</code>/<code>api:</code>.</p>
+    html: <h3 id="html">html:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> insere HTML puro (sem escapar e sem interpolar) na página gerada — usado para navegação, âncoras, <code>&lt;pre&gt;</code> de código e estilos extras.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>html: &lt;nav&gt;&lt;a href=&quot;#secao&quot;&gt;Seção&lt;/a&gt;&lt;/nav&gt;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> somente dentro do <code>front:</code>; fora dele gera erro avisando o contexto certo.</p>
+    html: <h3 id="servidor">servidor:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> inicia o servidor web na porta escolhida e mantém escutando requisições (o &quot;PHP do Téo&quot;); é o alias completo do <code>serv:</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>servidor: 8080</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> sites dinâmicos e APIs REST em <code>.teo</code>, junto com <code>rota:</code>/<code>param:</code>/<code>pagina:</code>.</p>
+    html: <h3 id="param">param:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> captura um parâmetro da requisição atual (query string <code>?nome=Teo</code>, formulário ou JSON POST) e guarda na variável.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>param: &quot;nome&quot; -&gt; nome</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro das funções ligadas por <code>rota:</code> em servidor web.</p>
+    html: <h3 id="pagina">pagina:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> carrega um arquivo HTML externo e devolve o conteúdo com todas as variáveis <code>{variavel}</code> substituídas (mecanismo de templates nativo).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>pagina: &quot;index.html&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro de funções de rota do servidor web (o caminho é relativo ao <code>.teo</code>).</p>
+    html: <h3 id="serv">serv:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> inicia um servidor web simples na porta escolhida (modo clássico, sem telas automáticas).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>serv: 8080</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> servidores manuais com <code>rota:</code>/<code>rota_arq:</code>/<code>api:</code>.</p>
+    html: <h3 id="rota">rota:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> com texto, define a resposta HTML fixa do caminho; com o nome de uma <code>func:</code>, liga a URL (GET e POST) à função do backend, que responde com <code>responder:</code>/<code>pagina:</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>rota: &quot;/&quot; -&gt; &quot;&lt;h1&gt;Online!&lt;/h1&gt;&quot;</code> ou <code>rota: &quot;/perfil&quot; -&gt; func_perfil</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> junto com <code>serv:</code>/<code>servidor:</code> (antes ou depois da declaração).</p>
+    html: <h3 id="rota-arq">rota_arq:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> serve um arquivo/imagem do disco num caminho do navegador.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>rota_arq: &quot;/foto&quot; -&gt; foto.png</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> imagens e arquivos estáticos de sites clássicos.</p>
+    html: <h3 id="api">api:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria uma rota REST: recebe JSON via POST, executa a função Téo e devolve <code>{&quot;resposta&quot;: ...}</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>api: &quot;/login&quot; -&gt; entrar</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> integrações externas, apps e o botão do <code>front:</code> sob caminho próprio.</p>
+    html: <h3 id="red">red:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> redireciona o visitante (HTTP 302) para outro caminho/URL.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>red: &quot;/nova_rota&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dentro de funções de API/<code>back:</code> após um login, por exemplo.</p>
+    html: <h3 id="ses">ses:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> salva/lê dados da sessão do visitante (cookie <code>teo_sessao</code>, só no servidor).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ses: &quot;usuario&quot; &lt;- user</code> grava · <code>ses: &quot;usuario&quot; -&gt; quem</code> lê</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> login persistente entre requisições no <code>back:</code>.</p>
+    html: <h3 id="ip">ip:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> captura o endereço IP do visitante atual.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ip: -&gt; visitante</code> ou inline <code>ip:</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> logs de acesso, auditoria e bloqueio no <code>back:</code>.</p>
+    html: <h3 id="bloq">bloq:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> bloqueia um IP no servidor; requisições dele recebem HTTP 403 &quot;Acesso Bloqueado&quot;.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>bloq: &quot;203.0.113.10&quot;</code> ou <code>bloq: visitante</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> defesa contra abuso em sites e APIs.</p>
+    html: <h3 id="web">web:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> faz uma requisição HTTP GET e guarda a resposta (texto/JSON) na variável.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>web: &quot;https://api.exemplo.com/dados&quot; -&gt; resposta</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> consumir APIs externas em terminal e no <code>back:</code>.</p>
+    html: <h2 id="8-interface-grafica-desktop-gui">8. Interface Gráfica Desktop (GUI)</h2>
+    html: <h3 id="esc-jan">esc jan:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> escreve texto na janela gráfica (abre a janela automaticamente no primeiro comando visual).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>esc jan: &quot;Bem-vindo&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> programas de janela Tkinter.</p>
+    html: <h3 id="sty">sty:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> aplica estilo (cor, fundo, tamanho) ao próximo elemento visual ou ao fundo da janela; no <code>front:</code> vira CSS inline.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>sty: cor=&quot;branco&quot;, fundo=&quot;azul&quot;, tamanho=20</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> GUI desktop e páginas do <code>front:</code>.</p>
+    html: <h3 id="posicao-abreviado-pos">posicao: (abreviado pos:)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> muda a posição/alinhamento do próximo elemento: <code>esquerda</code>, <code>centro</code>, <code>direita</code> (e, na GUI, <code>topo</code>, <code>base</code>, <code>meio</code>); no <code>front:</code> vira <code>text-align</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>posicao: centro</code> ou <code>pos: direita</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> antes de <code>esc jan:</code>/<code>bot:</code>/<code>img:</code> na GUI e de <code>titulo:</code>/<code>texto:</code>/<code>botao:</code> no <code>front:</code>.</p>
+    html: <h3 id="fonte-abreviado-fnt">fonte: (abreviado fnt:)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> muda a fonte do próximo elemento (nome da família tipográfica); vale na GUI e no <code>front:</code> (<code>font-family</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>fonte: &quot;DejaVu Serif&quot;</code> ou <code>fnt: &quot;Arial&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> antes do elemento que você quer estilizar, junto do <code>posicao:</code>/<code>formatar:</code>.</p>
+    html: <h3 id="formatar-abreviado-fmt">formatar: (abreviado fmt:)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> formatação completa do próximo elemento num comando só, com as mesmas chaves do <code>sty:</code> mais <code>posicao</code>, <code>fonte</code> e <code>estilo</code> (<code>negrito</code>/<code>italico</code>); no <code>front:</code> tudo vira CSS inline.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>formatar: posicao=&quot;centro&quot;, fonte=&quot;Arial&quot;, tamanho=18, estilo=&quot;negrito&quot;</code> ou <code>fmt: posicao=&quot;direita&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> GUI desktop e páginas do <code>front:</code>, no lugar de vários <code>posicao:</code>/<code>fonte:</code> separados.</p>
+    html: <h3 id="img">img:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> exibe uma imagem na janela (PNG, JPG etc., via Pillow quando disponível); no <code>front:</code> serve o arquivo estático automaticamente.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>img: foto.png</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> janela desktop e páginas web.</p>
+    html: <h3 id="bot">bot:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria botão clicável que executa uma função Téo; no <code>front:</code> equivale ao <code>botao:</code> web.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>bot: &quot;Dizer olá&quot; -&gt; saudar</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> janelas Tkinter e páginas do <code>front:</code>.</p>
+    html: <h2 id="9-automacao-de-desktop-e-bots">9. Automação de Desktop e Bots</h2>
+    html: <h3 id="mov">mov:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> move o mouse para as coordenadas X, Y (via <code>pyautogui</code> ou <code>xdotool</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>mov: 500, 300</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> automação de desktop no Arch Linux.</p>
+    html: <h3 id="cli">cli:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> clica com o botão esquerdo na posição indicada ou onde o mouse já está.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>cli: 500, 300</code> ou <code>cli: atual</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> automação de cliques (mouse/teclado).</p>
+    html: <h3 id="dig">dig:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> digita um texto automaticamente no teclado.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>dig: &quot;Texto automático&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> preencher formulários e automatizar digitação.</p>
+    html: <h3 id="tec">tec:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> pressiona uma tecla especial ou um atalho.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>tec: &quot;enter&quot;</code> · <code>tec: &quot;ctrl+s&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> atalhos de apps e confirmações automáticas.</p>
+    html: <h3 id="cap">cap:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> tira uma captura de tela e salva em PNG (<code>scrot</code>, <code>gnome-screenshot</code>, Pillow ou ImageMagick).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>cap: &quot;print.png&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> registros visuais de automações e testes.</p>
+    html: <h3 id="nav">nav:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> abre uma URL no navegador padrão do sistema.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>nav: &quot;https://exemplo.com&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> abrir páginas a partir de scripts e bots.</p>
+    html: <h3 id="cada">cada:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> executa a função Téo repetidamente a cada X segundos, em segundo plano, sem travar a execução principal ou o servidor.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>cada: 60 -&gt; tarefa</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> monitoramento, lembretes, geração periódica de inimigos/itens e tarefas periódicas.</p>
+    html: <h3 id="parar-cada">parar_cada:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cancela o agendamento <code>cada:</code> de uma função (chamar <code>cada:</code> de novo para a mesma função também substitui o agendamento anterior).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>parar_cada: tarefa</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> ligar/desligar tarefas periódicas em tempo de execução (terminal e servidor).</p>
+    html: <h3 id="whk">whk:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> envia uma mensagem JSON via POST para um webhook (Discord, etc.).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>whk: &quot;https://discord.com/api/webhooks/...&quot; &lt;- &quot;Olá!&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> alertas externos, logs de invasão e notificações remotas.</p>
+    html: <h3 id="bot-tel">bot_tel:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> inicia o loop de escuta de mensagens do bot do Telegram (<code>getUpdates</code>, polling longo).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>bot_tel: &quot;TOKEN_DO_BOT&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> bots de Telegram escritos 100% em Téo.</p>
+    html: <h3 id="resp">resp:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> define a resposta do bot para um comando recebido: texto fixo ou nome de uma função.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>resp: &quot;/oi&quot; -&gt; &quot;Olá!&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> junto com <code>bot_tel:</code>; respostas por função usam a variável <code>resposta</code>.</p>
+    html: <h2 id="10-metaprogramacao-e-historico">10. Metaprogramação e Histórico</h2>
+    html: <h3 id="comandos-inline-aninhados">Comandos Inline Aninhados</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> um comando que gera valor pode ser usado direto como argumento de outro, na mesma linha, sem variável intermediária.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>esc: ale: 1..100</code> · <code>esc: crip: &quot;1234&quot;</code> · <code>esc: abr: &quot;dados.txt&quot;</code> · <code>esc: buscar: &quot;usuarios&quot;, &quot;davi&quot;</code> · <code>var: x = ale: 1..10</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> qualquer argumento (inclusive dentro de condições, ex.: <code>se: ale: 5..5 == 5</code>).</p>
+    html: <h3 id="remet">remet</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> busca o resultado de um comando anterior no histórico de execução — geral (último uso), por argumento/texto usado, ou por variável de destino.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>ocu: remet</code> · <code>ocu: &quot;Senha: &quot; remet</code> · <code>ocu: s1 remet</code> · <code>ocu: &quot;Senha: &quot; -&gt; s1 remet</code> · dentro de interpolação: <code>&quot;{ocu: s1 remet}&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> condições (<code>se: ocu: &quot;Senha: &quot; remet == &quot;1234&quot;</code>), argumentos e strings, com os comandos <code>ocu:</code>, <code>ler:</code>, <code>ale:</code>, <code>buscar:</code>, <code>crip:</code>, <code>abr:</code>, <code>web:</code>, <code>ip:</code>, <code>horas:</code>, <code>data:</code> etc.</p>
+    html: <h3 id="macro">macro:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria um alias/comando novo em tempo de execução; toda linha que começa com o alias é substituída pelo comando base antes de executar.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>macro: &quot;oi:&quot; -&gt; &quot;esc tel &quot;</code> e depois <code>oi: &quot;Olá&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> atalhos pessoais e expandir a sintaxe em tempo de execução (vale dali em diante no mesmo arquivo/bloco).</p>
+    html: <h3 id="exec">exec:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> interpreta e executa imediatamente um texto com código Téo no contexto atual, compartilhando variáveis e funções.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>exec: codigo</code> (variável com o código) ou <code>exec: &quot;esc: \&quot;oi\&quot;&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> código gerado em tempo de execução, plugins e testes dinâmicos.</p>
+    html: <h3 id="criar-prog">criar_prog:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria ou sobrescreve um arquivo <code>.teo</code> no disco com o conteúdo da string/variável.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>criar_prog: &quot;gerado.teo&quot; &lt;- &quot;esc: \&quot;olá\&quot;&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> geradores de código e scripts que produzem outros scripts.</p>
+    html: <h3 id="rodar">rodar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lê e executa outro arquivo <code>.teo</code> dentro do interpretador atual (módulos), compartilhando variáveis e funções; caminhos relativos passam a valer a partir da pasta do arquivo rodado.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>rodar: &quot;modulos/login.teo&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> dividir projetos grandes em vários arquivos <code>.teo</code>.</p>
+    html: <h3 id="importar">importar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> como o <code>rodar:</code>, mas cada arquivo é importado <strong>uma única vez</strong> por execução (proteção contra loops de importação); vale no <code>teo.py</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>importar: &quot;biblioteca.teo&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> bibliotecas compartilhadas de <code>func:</code>/<code>var:</code> entre vários programas e módulos que se importam entre si.</p>
+    html: <h3 id="compilador-standalone-build">Compilador standalone (--build)</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> <code>python teo.py --build meu_app.teo [--saida=nome]</code> empacota o interpretador Téo + o script (e arquivos irmãos <code>.teo</code>/<code>.html</code>/<code>.png</code>/<code>.txt</code>/<code>.json</code>/<code>.wav</code>/<code>.mp3</code>/<code>.csv</code>) num <strong>executável único</strong> em <code>~/teo/dist/&lt;nome&gt;</code>, pronto para rodar como <code>./dist/&lt;nome&gt;</code> em qualquer máquina com Python 3.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> botão <strong>Gerar Executável</strong> no Téo Code, ou a flag <code>--build</code> no terminal.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> distribuir um app Téo sem precisar instalar a linguagem.</p>
+    html: <h3 id="nomes-completos-dos-comandos-desabreviados">Nomes completos dos comandos (desabreviados)</h3>
+    html: <p>Todo comando aceita também o <strong>nome completo por extenso</strong> — os dois jeitos rodam igual, inclusive no inline e no <code>remet</code> (programa antigo não quebra). No Téo Code o painel já mostra e insere a forma completa. São 135 nomes completos (todos os 127 comandos têm versão completa):</p>
+    html: <p>| Nome completo | Comando | |---|---| | <code>abra</code> | <code>abr:</code> | | <code>adicionar</code> | <code>add:</code> | | <code>agendamento</code> | <code>cron:</code> | | <code>aleatorio</code> | <code>ale:</code> | | <code>aleatório</code> | <code>ale:</code> | | <code>altura do pulo</code> | <code>pulo:</code> | | <code>ambiente</code> | <code>env:</code> | | <code>apague</code> | <code>apa:</code> | | <code>assincrono</code> | <code>assinc:</code> | | <code>assíncrono</code> | <code>assinc:</code> | | <code>atirar</code> | <code>tiro:</code> | | <code>auditar a senha</code> | <code>auditar_senha:</code> | | <code>banco_de_dados</code> | <code>banco:</code> | | <code>bloqueie</code> | <code>bloq:</code> | | <code>bot_telegram</code> | <code>bot_tel:</code> | | <code>botao da janela</code> | <code>bot:</code> | | <code>botao_web</code> | <code>botao:</code> | | <code>buscar_arquivo</code> | <code>buscar_arq:</code> | | <code>busque</code> | <code>buscar:</code> | | <code>calcule</code> | <code>calc:</code> | | <code>campo_de_texto</code> | <code>campo:</code> | | <code>canalizar</code> | <code>pipe:</code> | | <code>capture</code> | <code>cap:</code> | | <code>caso_contrario</code> | <code>senao:</code> | | <code>clique</code> | <code>cli:</code> | | <code>codigo_html</code> | <code>html:</code> | | <code>comando_novo</code> | <code>macro:</code> | | <code>condicao</code> | <code>se:</code> | | <code>condição</code> | <code>se:</code> | | <code>contém</code> | <code>contem:</code> | | <code>corte</code> | <code>cortar:</code> | | <code>criar_programa</code> | <code>criar_prog:</code> | | <code>criptografe</code> | <code>crip:</code> | | <code>data_de_hoje</code> | <code>data:</code> | | <code>digite</code> | <code>dig:</code> | | <code>divida</code> | <code>dividir:</code> | | <code>em_maiusculo</code> | <code>maiusculo:</code> | | <code>em_minusculo</code> | <code>minusculo:</code> | | <code>endereco_ip</code> | <code>ip:</code> | | <code>enviar_resposta</code> | <code>responder:</code> | | <code>escreva</code> | <code>esc:</code> | | <code>escreva na janela</code> | <code>esc jan:</code> | | <code>escreva no terminal</code> | <code>esc tel:</code> | | <code>esperar_tudo</code> | <code>termine:</code> | | <code>espere</code> | <code>esp:</code> | | <code>estilo</code> | <code>sty:</code> | | <code>executar</code> | <code>sys:</code> | | <code>execute</code> | <code>exec:</code> | | <code>extrair_coluna</code> | <code>coluna:</code> | | <code>fatie</code> | <code>fatiar:</code> | | <code>fechar</code> | <code>fim:</code> | | <code>filtrar_linhas</code> | <code>filtrar:</code> | | <code>forca da gravidade</code> | <code>gravidade:</code> | | <code>frase_maiuscula</code> | <code>maiuscula:</code> | | <code>frase_minuscula</code> | <code>minuscula:</code> | | <code>frente</code> | <code>front:</code> | | <code>funcao</code> | <code>func:</code> | | <code>fundo</code> | <code>back:</code> | | <code>função</code> | <code>func:</code> | | <code>grave</code> | <code>gravar:</code> | | <code>hash do arquivo</code> | <code>hash_arq:</code> | | <code>imagem</code> | <code>img:</code> | | <code>importe</code> | <code>importar:</code> | | <code>info do host</code> | <code>info_host:</code> | | <code>informacoes do sistema</code> | <code>sistema:</code> | | <code>junte</code> | <code>juntar:</code> | | <code>leia</code> | <code>ler:</code> | | <code>ler_json</code> | <code>json_ler:</code> | | <code>limpe</code> | <code>lim:</code> | | <code>limpe_o_texto</code> | <code>limpar_texto:</code> | | <code>mova</code> | <code>mov:</code> | | <code>navegue</code> | <code>nav:</code> | | <code>notifique</code> | <code>not:</code> | | <code>nova_lista</code> | <code>lista:</code> | | <code>oculto</code> | <code>ocu:</code> | | <code>pagina_web</code> | <code>site:</code> | | <code>para_cada_item</code> | <code>para_cada:</code> | | <code>parametro</code> | <code>param:</code> | | <code>pare de repetir</code> | <code>parar_cada:</code> | | <code>parâmetro</code> | <code>param:</code> | | <code>pegue</code> | <code>pegar:</code> | | <code>permissao_publica</code> | <code>permissao_mundo:</code> | | <code>permissões</code> | <code>permissoes:</code> | | <code>personagem principal</code> | <code>jogador:</code> | | <code>placar</code> | <code>hud:</code> | | <code>pontos de vida</code> | <code>vida:</code> | | <code>portas_abertas</code> | <code>portas:</code> | | <code>pressione</code> | <code>tec:</code> | | <code>processos_ativos</code> | <code>processos:</code> | | <code>página</code> | <code>pagina:</code> | | <code>quando_apertar</code> | <code>ao_apertar:</code> | | <code>quando_colidir</code> | <code>ao_colidir:</code> | | <code>quantidade_de_caracteres</code> | <code>tamanho:</code> | | <code>que horas sao</code> | <code>horas:</code> | | <code>redirecione</code> | <code>red:</code> | | <code>repita</code> | <code>rep:</code> | | <code>requisicao_web</code> | <code>web:</code> | | <code>responda</code> | <code>resp:</code> | | <code>rode</code> | <code>rodar:</code> | | <code>rota_api</code> | <code>api:</code> | | <code>rota_arquivo</code> | <code>rota_arq:</code> | | <code>rota_do_site</code> | <code>rota:</code> | | <code>salve</code> | <code>sal:</code> | | <code>se der erro</code> | <code>se_falhar:</code> | | <code>se_deu_certo</code> | <code>se acertar:</code> | | <code>se_deu_errado</code> | <code>se errar:</code> | | <code>sempre</code> | <code>cada:</code> | | <code>senão</code> | <code>senao:</code> | | <code>servidor_http</code> | <code>servidor:</code> | | <code>servidor_web</code> | <code>serv:</code> | | <code>serviços</code> | <code>servicos:</code> | | <code>sessao</code> | <code>ses:</code> | | <code>sessão</code> | <code>ses:</code> | | <code>sincrono</code> | <code>sinc:</code> | | <code>substitua</code> | <code>substituir:</code> | | <code>surgir</code> | <code>spawn:</code> | | <code>síncrono</code> | <code>sinc:</code> | | <code>tente</code> | <code>tentar:</code> | | <code>texto_da_pagina</code> | <code>texto:</code> | | <code>tirar vida</code> | <code>dano:</code> | | <code>titulo_principal</code> | <code>titulo:</code> | | <code>tocar_som</code> | <code>som:</code> | | <code>transportar</code> | <code>teleporte:</code> | | <code>troque</code> | <code>trocar:</code> | | <code>variavel</code> | <code>var:</code> | | <code>varredura_rede</code> | <code>rede_scan:</code> | | <code>varrer as portas</code> | <code>varrer_portas:</code> | | <code>velocidade de movimento</code> | <code>velocidade:</code> | | <code>vitoria</code> | <code>booyah:</code> | | <code>webhook</code> | <code>whk:</code> | | <code>zona_segura</code> | <code>zona:</code> |</p>
+    html: <h3 id="arquivos-complementares-na-mesma-pasta-front-back-separados">Arquivos complementares na mesma pasta (front/back separados)</h3>
+    html: <p>Num site, você pode separar o <code>front:</code> num arquivo e o <code>back:</code> (funções que respondem) em <strong>outro <code>.teo</code> na mesma pasta</strong>: ao rodar o arquivo principal (com <code>site:</code>/<code>front:</code>/<code>back:</code>), o Téo carrega automaticamente os <code>.teo</code> irmãos da mesma pasta — as <code>func:</code> deles ficam disponíveis, o <code>front:</code> de um irmão é anexado ao da página e os <code>var:</code>/<code>back:</code> de topo rodam na subida. Arquivo em <strong>outra pasta não</strong> entra sozinho (para esses casos, <code>importar:</code>/<code>rodar:</code> explícitos continuam valendo).</p>
+    html: <h2 id="12-listas-erros-e-json">12. Listas, Erros e JSON</h2>
+    html: <h3 id="lista">lista:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> cria uma lista na memória a partir de itens literais ou de uma variável lista.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>lista: compras = [&quot;arroz&quot;, &quot;feijao&quot;]</code> ou <code>lista: vazia = []</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> coleções em memória em qualquer contexto; funciona com <code>add:</code>, <code>pegar:</code> e <code>para_cada:</code>.</p>
+    html: <h3 id="add">add:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> adiciona um item ao final da lista.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>add: compras &lt;- &quot;cafe&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> montar listas dinamicamente (inclusive com inline: <code>add: compras &lt;- ale: 1..9</code>).</p>
+    html: <h3 id="pegar">pegar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> pega o elemento da lista na posição indicada (começa em 0; negativos contam do fim).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>pegar: compras, 0 -&gt; primeiro</code> ou inline <code>esc: pegar: compras, 0</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> acessar itens de listas e do <code>cortar:</code>/<code>dividir:</code>.</p>
+    html: <h3 id="para-cada">para_cada:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> percorre cada elemento da lista executando o bloco interno, com o item na variável indicada.</p>
+    html: <p class="ficha"><strong>Como usar:</strong></p>
+    html: <p>``<code>teo para_cada: item em compras esc: item fim </code>``</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> relatórios, somas e processamento item a item em qualquer contexto.</p>
+    html: <h3 id="tentar-se-falhar">tentar: / se_falhar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> bloco protegido: se qualquer comando do <code>tentar:</code> falhar (API offline, arquivo inexistente, divisão por zero...), executa o bloco <code>se_falhar:</code> com a variável <code>erro</code> contendo a mensagem; o programa continua rodando.</p>
+    html: <p class="ficha"><strong>Como usar:</strong></p>
+    html: <p>``<code>teo tentar: abr: &quot;dados.txt&quot; -&gt; conteudo se_falhar: esc: &quot;falhou: {erro}&quot; fim </code>``</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> chamadas <code>web:</code>, leitura de arquivos e qualquer operação que possa falhar — terminal, automações e o <code>back:</code> de sites.</p>
+    html: <h3 id="json-ler">json_ler:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> navega por chaves aninhadas (separadas por ponto, índices de lista como números) num JSON já decodificado (ou texto JSON) e extrai o valor; chave ausente devolve <code>&quot;&quot;</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>json_ler: resposta, &quot;USDBRL.bid&quot; -&gt; dolar</code> ou inline <code>esc: json_ler: cotacao, &quot;USDBRL.bid&quot;</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> respostas de <code>web:</code>/APIs (cotações, clima, GitHub...) no terminal e no <code>back:</code> de sites.</p>
+    html: <h2 id="13-admin-living-off-the-land-lotl">13. Admin &amp; Living off the Land (LotL)</h2>
+    html: <p>Utilitários nativos do sistema operacional (bash, <code>ps</code>, <code>ss</code>, <code>find</code>, <code>grep</code>, <code>awk</code>, <code>stat</code>, ambiente) expostos na sintaxe do Téo, sem ferramentas externas. Todos aceitam destino com <code>-&gt;</code> (guardam o resultado) ou imprimem quando usados sem destino, e registram no histórico <code>remet</code>.</p>
+    html: <h3 id="processos">processos:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lista os processos ativos (<code>ps aux</code>, com fallback <code>ps -ef</code>), filtrando pelo texto se informado.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>processos: &quot;python&quot; -&gt; lista</code> ou <code>processos: -&gt; lista</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> diagnóstico e auditoria de sistema no terminal.</p>
+    html: <h3 id="portas">portas:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lista portas abertas e serviços (<code>ss -tulnp</code>, com fallback <code>netstat -tulnp</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>portas: -&gt; abertas</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> diagnóstico de rede e checagem de serviços no servidor.</p>
+    html: <h3 id="rede-scan">rede_scan:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> descobre hosts ativos (ping em paralelo) ou portas abertas (TCP via socket, o <code>/dev/tcp</code> do bash) sem depender de nmap. Aceita prefixo (<code>&quot;192.168.0.&quot;</code>), rede (<code>&quot;192.168.0.0/24&quot;</code>), host (<code>&quot;127.0.0.1&quot;</code>) ou <code>host:porta,porta</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>rede_scan: &quot;192.168.0.&quot; -&gt; ativos</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> varredura de rede local e checagem de serviços.</p>
+    html: <h3 id="buscar-arq">buscar_arq:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> localiza arquivos por nome (<code>find &lt;dir&gt; -name &quot;&lt;padrao&gt;&quot;</code>; no Windows usa varredura equivalente).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>buscar_arq: &quot;exemplos&quot;, &quot;*.teo&quot; -&gt; encontrados</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> inventário de arquivos e automações.</p>
+    html: <h3 id="filtrar">filtrar:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> equivalente ao <code>grep</code>: mantém só as linhas (de um texto ou de uma lista) que contêm o termo.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>filtrar: procs, &quot;python&quot; -&gt; filtrados</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> sobre saídas de <code>processos:</code>, <code>portas:</code>, <code>pipe:</code> e logs.</p>
+    html: <h3 id="coluna">coluna:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> equivalente ao <code>awk &#x27;{print $N}&#x27;</code>: extrai a coluna numérica (1-based) de cada linha.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>coluna: saida, 2 -&gt; resultado</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> tabelas de <code>ps</code>/<code>ss</code>/<code>df</code> e saídas de comandos estruturados.</p>
+    html: <h3 id="env">env:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lê uma variável de ambiente do sistema (<code>USER</code>, <code>HOME</code>, <code>PATH</code>, <code>SHELL</code>...).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>env: &quot;HOME&quot; -&gt; casa</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> caminhos do usuário e configurações do ambiente em qualquer contexto.</p>
+    html: <h3 id="permissoes">permissoes:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> permissões, dono e tamanho de um arquivo/diretório (<code>stat</code>/<code>ls -ld</code> no Linux; modo/tamanho no Windows).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>permissoes: &quot;/etc/passwd&quot; -&gt; info</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> auditoria de arquivos críticos.</p>
+    html: <h3 id="sistema">sistema:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> resumo do host em dicionário (<code>uname</code>, <code>uptime</code>, memória e disco no Linux; plataforma/processador/disco no Windows).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>sistema: -&gt; info</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> primeira coleta de uma auditoria ou relatório de máquina.</p>
+    html: <h3 id="pipe">pipe:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> executa uma pipeline inteira no bash (<code>comando1 | comando2 | ...</code>) e captura o <code>stdout</code> limpo.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>pipe: &quot;df -h / | tail -1&quot; -&gt; disco</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> encadear utilitários nativos sem sair do Téo.</p>
+    html: <h3 id="varrer-portas">varrer_portas:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> testa uma lista de portas TCP num host (via socket/<code>/dev/tcp</code>, sem nmap) e devolve as que responderam.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>varrer_portas: &quot;127.0.0.1&quot;, &quot;22,80,443&quot; -&gt; abertas</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> inventário autorizado de serviços em hosts próprios ou com permissão.</p>
+    html: <h3 id="info-host">info_host:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> resolve um host para IP e nome completo (DNS).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>info_host: &quot;localhost&quot; -&gt; info</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> diagnóstico de rede e scripts de auditoria.</p>
+    html: <h3 id="hash-arq">hash_arq:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> SHA-256 do conteúdo de um arquivo (checagem de integridade).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>hash_arq: &quot;arquivo.wasm&quot; -&gt; hash</code> (compare com <code>crip:</code>/valor esperado com <code>se:</code>)</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> detectar alteração em binários e arquivos críticos.</p>
+    html: <h3 id="cron">cron:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lista a crontab do usuário atual (<code>crontab -l</code>).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>cron: -&gt; tarefas</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> auditoria de tarefas agendadas persistentes.</p>
+    html: <h3 id="servicos">servicos:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> lista serviços rodando (<code>systemctl list-units --type=service --state=running</code>, com filtro opcional).</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>servicos: &quot;ssh&quot; -&gt; lista</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> inventário de daemons em servidores próprios.</p>
+    html: <h3 id="auditar-senha">auditar_senha:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> avalia a força de uma senha (tamanho ≥8, maiúscula, minúscula, número e símbolo) devolvendo <code>&quot;forte&quot;</code> ou <code>&quot;fraca: faltam ...&quot;</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>auditar_senha: senha -&gt; resultado</code> (leia antes com <code>ocu:</code>)</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> cadastros e políticas de senha em sistemas seus.</p>
+    html: <h3 id="permissao-mundo">permissao_mundo:</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> verifica se o arquivo é gravável por qualquer usuário (bit <code>o+w</code>), devolvendo <code>&quot;perigoso: ...&quot;</code> ou <code>&quot;ok&quot;</code>.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>permissao_mundo: &quot;/etc/passwd&quot; -&gt; resultado</code></p>
+    html: <p class="ficha"><strong>Onde usar:</strong> auditoria de permissões em arquivos críticos.</p>
+    html: <h3 id="terminal-interativo-repl-e-modo-hacker">Terminal interativo (--repl) e Modo Hacker</h3>
+    html: <p class="ficha"><strong>O que faz:</strong> abre um console interativo com a sessão do interpretador persistente: cada linha é executada na hora — comando Téo roda no próprio interpretador (variáveis e funções lembradas entre linhas, blocos <code>se:</code>/<code>repita:</code>/<code>funcao:</code> de várias linhas com prompt <code>...</code>) e o resto vai para o bash. Comandos da sessão: <code>ajuda</code>/<code>comandos</code> (lista os comandos), <code>sair</code>/<code>exit</code>/<code>q</code> volta.</p>
+    html: <p class="ficha"><strong>Como usar:</strong> <code>python teo.py --repl</code> (ou <code>-i</code>); com arquivo junto, <code>python teo.py --repl prog.teo</code> roda o programa primeiro e o REPL continua do estado dele. No TEO CODE, o botão <strong>Modo Hacker</strong> (F12) liga o tema verde de terminal e o mesmo console híbrido no painel inferior.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> administração interativa e depuração viva — terminal, TEO CODE (Modo Hacker) e scripts de auditoria (<code>exemplos/auditoria_lotl.teo</code>).</p>
+    html: <h2 id="16-iot-esp32-placa-fisica-ou-simulador">16. IoT / ESP32 (placa física ou simulador)</h2>
+    html: <p>Comandos para controlar um <strong>ESP32</strong> pela rede Wi-Fi, via HTTP/JSON com o firmware-ponte pronto na pasta <code>firmware_esp32/</code> (<code>teo_bridge.ino</code> para Arduino C++ e <code>main.py</code> para MicroPython — grave um deles uma única vez e a placa sobe um servidor na porta 80 no endpoint <code>/cmd</code>). O lado Téo fica no <code>mod_iot.py</code> (só biblioteca padrão: <code>urllib.request</code> + <code>json</code>). Pinos aceitam número (<code>13</code>), rótulo (<code>&quot;D13&quot;</code>) ou analógico (<code>&quot;A0&quot;</code>).</p>
+    html: <p><strong>Sem placa física?</strong> Use <code>placa: &quot;simulador&quot;</code> (ou <code>&quot;local&quot;</code>): tudo roda localmente, imprimindo o estado no terminal — inclusive a <strong>tela OLED e a matriz de LEDs em ASCII</strong>. Sem conectar antes, qualquer comando IoT dá erro claro pedindo o <code>placa:</code>.</p>
+    html: <p class="ficha"><strong>Conexão e placa:</strong> <code>placa:</code> / <code>conectar_placa:</code> (IP da placa ou <code>&quot;simulador&quot;</code>), <code>status_placa:</code> / <code>estado_placa:</code> (estado completo <code>-&gt; var</code>), <code>reiniciar_placa:</code> / <code>reset_placa:</code>, <code>ip_placa:</code> / <code>endereco_placa:</code> (<code>-&gt; ip</code>), <code>desconectar_placa:</code> / <code>sair_da_placa:</code>.</p>
+    html: <p class="ficha"><strong>Pinos digitais e analógicos:</strong> <code>pino:</code> / <code>pino_digital:</code> (escreve 0/1), <code>ler_pino:</code> / <code>leitura_digital:</code> (<code>-&gt; valor</code>), <code>analogico:</code> / <code>ler_analogico:</code> (<code>-&gt; valor</code> 0–4095), <code>pwm:</code> / <code>saida_pwm:</code> (0–255), <code>pulso:</code> / <code>pulsar_pino:</code> (liga por X ms e desliga).</p>
+    html: <p class="ficha"><strong>LEDs e pixel art (NeoPixel/matriz):</strong> <code>led:</code> / <code>controlar_led:</code>, <code>rgb:</code> / <code>cor_rgb:</code> (<code>rgb: r, g, b</code> pinta tudo, ou <code>rgb: indice, r, g, b</code>), <code>pixel:</code> / <code>desenhar_pixel:</code> (<code>x, y, r, g, b</code>), <code>matriz:</code> / <code>matriz_led:</code> (desenho <code>&quot;111/101/111&quot;, r, g, b</code> ou lista de cores), <code>limpar_led:</code> / <code>apagar_leds:</code>, <code>brilho:</code> / <code>brilho_led:</code> (0–255).</p>
+    html: <p class="ficha"><strong>Display OLED SSD1306:</strong> <code>oled:</code> / <code>escrever_oled:</code> (texto; arg2 = linha), <code>oled_pos:</code> / <code>posicao_oled:</code> (cursor em colunas×linhas), <code>oled_limpar:</code> / <code>limpar_oled:</code>, <code>oled_desenho:</code> / <code>bitmap_oled:</code> (bitmap <code>&quot;111/101/111&quot;</code> ou largura, altura e bytes).</p>
+    html: <p class="ficha"><strong>Sensores e atuadores:</strong> <code>temperatura:</code> / <code>ler_temperatura:</code> (<code>-&gt; °C</code>, DHT), <code>umidade:</code> / <code>ler_umidade:</code> (<code>-&gt; %</code>), <code>distancia:</code> / <code>ler_distancia:</code> (<code>-&gt; cm</code>, HC-SR04 trig/echo), <code>servo:</code> / <code>mover_servo:</code> (ângulo 0–180), <code>buzzer:</code> / <code>tocar_buzzer:</code> (frequência Hz + ms), <code>rele:</code> / <code>controlar_rele:</code> (liga/desliga), <code>luminosidade:</code> / <code>leitura_luz:</code> (<code>-&gt; valor</code> do LDR), <code>movimento:</code> / <code>detectar_movimento:</code> (<code>-&gt; 1/0</code> do PIR).</p>
+    html: <p class="ficha"><strong>Token de autenticação (v1.1.1):</strong> se você definiu <code>TOKEN_SECRETO</code> no firmware, conecte com a senha junto: <code>placa: &quot;192.168.1.50&quot; token=&quot;meu_segredo&quot;</code> (ou <code>placa: &quot;192.168.1.50&quot;, &quot;meu_segredo&quot;</code>). O token vai no cabeçalho <code>X-Token</code> e no campo <code>token</code> do JSON; token errado recebe <code>401</code>/<code>token invalido</code> e nada executa. Sem token no firmware, o comportamento antigo continua.</p>
+    html: <p class="ficha"><strong>Lote/batch (v1.1.1):</strong> <code>iniciar_lote:</code> / <code>comecar_lote:</code> passa a coletar os comandos de saída seguintes; <code>enviar_lote:</code> / <code>fechar_lote:</code> / <code>mandar_lote:</code> despacha <strong>todos numa requisição HTTP só</strong> (o firmware aceita <code>{&quot;lote&quot;: [...]}</code>) — ideal para animar matriz pixel a pixel sem abrir uma conexão por comando. Leituras de sensor (<code>temperatura:</code>, <code>ler_pino:</code>...) continuam imediatas, mesmo dentro do lote.</p>
+    html: <p class="ficha"><strong>Onde usar:</strong> automação residencial, robótica, pixel art e qualquer projeto com ESP32 — exemplo pronto em <code>exemplos/esp32_churrasco.teo</code>.</p>
+    html: <p>*Documentação oficial da linguagem Téo — arquivo gerado em <code>~/teo/docs/DOCS_TEO.md</code>. Consulte também os exemplos em <code>~/teo/exemplos/</code> e abra esta documentação direto no Téo Code.*</p>
+fim
+
+back:
+    func: ver_horas
+        horas: -> agora
+        responder: "Agora são {agora} no servidor."
+    fim
+fim

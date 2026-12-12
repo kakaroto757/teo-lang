@@ -1,0 +1,18 @@
+Exemplo de segurança do Téo
+A senha é lida sem aparecer na tela.
+
+var: senha_correta = "1234"
+var: webhook = ""
+
+ocu: "Senha: " -> senha
+
+se: senha == senha_correta
+    esc tel: "Acesso liberado."
+senao:
+    esc tel: "Senha incorreta."
+    sal: "invasores.txt" <- "Tentativa de invasão registrada."
+    not: "Alguém errou a senha do Téo"
+    se: webhook != ""
+        whk: webhook <- "Alerta: tentativa de invasão no Téo"
+    fim
+fim

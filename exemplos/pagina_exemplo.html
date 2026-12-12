@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{titulo}</title>
+  <style>
+    body { background: #1e1e2e; color: #e6edf3; font-family: system-ui, sans-serif;
+           display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    main { background: #161b22; border: 1px solid #30363d; border-radius: 16px;
+           padding: 32px; width: min(560px, 92vw); }
+    a { color: #7ee787; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{titulo}</h1>
+    <p>Página renderizada pelo mecanismo de templates do Téo (o "PHP do Téo").</p>
+    <p>Visitas a esta página: <strong>{visitas}</strong></p>
+    <p>Teste o parâmetro: <a href="/perfil?nome=Davi">/perfil?nome=Davi</a></p>
+    <p>Teste a API JSON: <a href="/api/hora">/api/hora</a></p>
+  </main>
+</body>
+</html>

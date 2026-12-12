@@ -1,0 +1,17 @@
+Criando o blog oficial da Téo usando a própria linguagem Téo!
+
+var: titulo_blog = "DevLog da Téo — Atualizações Oficiais"
+data: -> hoje
+
+var: html_topo = "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><title>{titulo_blog}</title><style>body{background:#0d1117;color:#c9d1d9;font-family:sans-serif;max-width:800px;margin:40px auto;padding:20px}h1{color:#58a6ff}.post{background:#161b22;border:1px solid #30363d;padding:20px;border-radius:8px;margin-bottom:20px}.data{color:#8b949e;font-size:0.9em}a{color:#58a6ff}</style></head><body><h1>{titulo_blog}</h1><p>Criada por kakaroto757 (12 anos, Arch Linux) • <a href='https://github.com/kakaroto757/teo-lang'>GitHub</a> • <a href='DOCS_TEO.html'>Documentação (125 comandos)</a></p><hr>"
+
+var: post1 = "<div class='post'><div class='data'>Publicado em {hoje}</div><h2>Post #01 — Lançamento Oficial da Téo v1.0.0 e TEO CODE</h2><p>Hoje colocamos no ar a primeira versão oficial da Téo! O interpretador em Python puro com 125 comandos, a IDE TEO CODE e os instaladores para Linux e Windows já estão disponíveis na Release v1.0.0.</p></div>"
+
+var: html_fim = "</body></html>"
+
+apa: "docs/index.html"
+sal: "docs/index.html" <- html_topo
+sal: "docs/index.html" <- post1
+sal: "docs/index.html" <- html_fim
+
+esc: "Blog gerado com sucesso em docs/index.html usando Téo!"

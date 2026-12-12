@@ -1,0 +1,138 @@
+{
+  "Variável": {
+    "prefix": "var",
+    "body": ["var: ${1:nome} = ${2:\"valor\"}"],
+    "description": "Cria uma variável"
+  },
+  "Ler do teclado": {
+    "prefix": "ler",
+    "body": ["ler: \"${1:Digite: }\" -> ${2:resposta}"],
+    "description": "Lê uma linha digitada pelo usuário"
+  },
+  "Se e senão": {
+    "prefix": "se",
+    "body": [
+      "se: ${1:condição}",
+      "\t${2:}",
+      "senao:",
+      "\t${3:}",
+      "fim"
+    ],
+    "description": "Bloco condicional completo"
+  },
+  "Repetir N vezes": {
+    "prefix": "rep",
+    "body": ["rep: ${1:5}", "\t${2:}", "fim"],
+    "description": "Repete um bloco um número fixo de vezes"
+  },
+  "Repetir enquanto": {
+    "prefix": "rep-enquanto",
+    "body": ["rep: enquanto ${1:x < 10}", "\t${2:}", "fim"],
+    "description": "Repete enquanto a condição for verdadeira"
+  },
+  "Função": {
+    "prefix": "func",
+    "body": ["func: ${1:minha_funcao}", "\t${2:}", "fim"],
+    "description": "Cria uma função Téo"
+  },
+  "Escrever (print)": {
+    "prefix": "esc",
+    "body": ["esc: \"${1:Olá, mundo!}\""],
+    "description": "Escreve no terminal (print)"
+  },
+  "Escrever no terminal": {
+    "prefix": "esc-tel",
+    "body": ["esc tel: \"${1:Olá, mundo!}\""],
+    "description": "Escreve no terminal"
+  },
+  "Escrever na janela": {
+    "prefix": "esc-jan",
+    "body": ["esc jan: \"${1:Olá, mundo!}\""],
+    "description": "Escreve na janela gráfica"
+  },
+  "Estilo visual": {
+    "prefix": "sty",
+    "body": ["sty: cor=\"${1:azul}\", fundo=\"${2:branco}\", tamanho=${3:20}"],
+    "description": "Aplica estilo ao próximo elemento e à janela"
+  },
+  "Imagem": {
+    "prefix": "img",
+    "body": ["img: ${1:foto.png}"],
+    "description": "Mostra uma imagem na janela"
+  },
+  "Botão": {
+    "prefix": "bot",
+    "body": ["bot: \"${1:Entrar}\" -> ${2:minha_funcao}"],
+    "description": "Botão que chama uma função Téo"
+  },
+  "Servidor": {
+    "prefix": "serv",
+    "body": ["serv: ${1:8080}"],
+    "description": "Inicia o servidor web"
+  },
+  "Rota HTML": {
+    "prefix": "rota",
+    "body": ["rota: \"${1:/}\" -> \"${2:<h1>Olá</h1>}\""],
+    "description": "Define uma rota HTML"
+  },
+  "Rota de arquivo": {
+    "prefix": "rota-arq",
+    "body": ["rota_arq: \"${1:/foto}\" -> ${2:foto.png}"],
+    "description": "Serve um arquivo por uma rota"
+  },
+  "Comando do sistema": {
+    "prefix": "sys",
+    "body": ["sys: \"${1:ls -la}\""],
+    "description": "Executa um comando do Linux"
+  },
+  "Salvar em arquivo": {
+    "prefix": "sal",
+    "body": ["sal: \"${1:senhas.txt}\" <- ${2:senha_nova}"],
+    "description": "Acrescenta uma linha em um arquivo"
+  },
+  "Abrir arquivo": {
+    "prefix": "abr",
+    "body": ["abr: \"${1:senhas.txt}\" -> ${2:conteudo}"],
+    "description": "Lê um arquivo para uma variável"
+  },
+  "Apagar arquivo": {
+    "prefix": "apa",
+    "body": ["apa: \"${1:invasores.txt}\""],
+    "description": "Apaga um arquivo"
+  },
+  "Esperar": {
+    "prefix": "esp",
+    "body": ["esp: ${1:5}"],
+    "description": "Pausa o programa por alguns segundos"
+  },
+  "Número aleatório": {
+    "prefix": "ale",
+    "body": ["ale: ${1:1000}..${2:9999} -> ${3:codigo_2fa}"],
+    "description": "Gera um número aleatório no intervalo"
+  },
+  "Senha oculta": {
+    "prefix": "ocu",
+    "body": ["ocu: \"${1:Senha secreta: }\" -> ${2:senha_digitada}"],
+    "description": "Lê do terminal sem mostrar o que foi digitado"
+  },
+  "Limpar terminal": {
+    "prefix": "lim",
+    "body": ["lim:"],
+    "description": "Limpa a tela do terminal"
+  },
+  "Tocar som": {
+    "prefix": "som",
+    "body": ["som: \"${1:alarme.mp3}\""],
+    "description": "Toca um áudio em segundo plano"
+  },
+  "Notificação": {
+    "prefix": "not",
+    "body": ["not: \"${1:Alerta: Tentativa de invasão detectada!}\""],
+    "description": "Envia uma notificação nativa"
+  },
+  "Buscar na web": {
+    "prefix": "web",
+    "body": ["web: \"${1:https://exemplo.com}\" -> ${2:resposta}"],
+    "description": "Baixa uma página ou API para uma variável"
+  }
+}

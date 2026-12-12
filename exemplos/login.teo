@@ -1,0 +1,17 @@
+Login com banco de dados do Téo
+Cadastra um usuário com a senha criptografada e depois testa o login.
+
+banco: "davi.db"
+
+ler: "usuario" -> user
+ocu: "cadastro senha:" -> s_cad
+gravar: "usuarios", user <- crip: s_cad
+
+ler: "login" -> user_login
+ocu: "login senha:" -> s_login
+
+se: crip: s_login == buscar: "usuarios", user_login
+fim
+
+se acertar: esc tel: "bem vindo {user_login}!"
+se errar: esc tel: "acesso negado"

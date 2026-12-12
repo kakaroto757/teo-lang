@@ -1,0 +1,5 @@
+back:
+    func: saudar
+        responder: "Olá, {nome}! (resposta vinda do back.teo)"
+    fim
+fim

@@ -1,0 +1,12 @@
+Exemplo para testar o depurador do Téo
+Use s para andar linha por linha e v para ver as variáveis.
+
+var: total = 0
+var: nome = "Arch"
+
+rep: 3
+    var: total = total + 1
+    esc tel: total
+fim
+
+esc tel: "Fim do exemplo."

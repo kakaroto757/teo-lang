@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog da Téo</title>
+    <link rel="icon" href="teo-logo.png">
+    <meta property="og:image" content="https://kakaroto757.github.io/teo-lang/teo-social.png">
+    <meta property="og:title" content="Blog da Téo">
+    <meta property="og:description" content="Linguagem de programação direta, sem excesso de parênteses ou burocracia.">
+    <style>
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            margin: 20px 0;
+            display: block;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #58a6ff;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #79c0ff;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #d2a8ff;
+            margin-top: 25px;
+        }
+
+        ul {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 15px 35px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #21262d;
+            color: #ff7b72;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.95em;
+        }
+
+        a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .giscus {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <p style="text-align:center;margin:0">
+        <img src="teo-logo.png" alt="Logo oficial da Téo: um T grande com dois pontos ao lado e o letreiro teo" width="170" style="margin:0 auto">
+    </p>
+    <h1>Bem-vindos ao blog sobre a Téo</h1>
+    <h2>Aqui avisamos sobre futuras atualizações e como usar a linguagem</h2>
+
+    <p>
+        <a href="https://github.com">GitHub Oficial</a> •
+        <a href="DOCS_TEO.html">Documentação Detalhada</a> •
+        <a href="#novidades-v1-2-0">🆕 Novidades da v1.2.0</a> •
+        <a href="#novidades-v1-1-2">Novidades da v1.1.2</a> •
+        <a href="#novidades-v1-1-1">Novidades da v1.1.1</a> •
+        <a href="#novidades-v1-1-0">Novidades da v1.1.0</a> •
+        <a href="#novidades-v1-0-3">Novidades da v1.0.3</a> •
+        <a href="#novidades-v1-0-2">Novidades da v1.0.2</a> •
+        <a href="v1.0.1.html">Novidades da v1.0.1</a> • <strong>Versão atual: v1.2.0</strong>
+    </p>
+
+    <img src="teo-code.png" alt="Print do editor TEO CODE funcionando">
+
+    <div id="novidades-v1-2-0" style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.2.0 — projeto enxuto!</h2>
+        <p>Na <strong>v1.2.0</strong>, a Téo ficou menor e mais direta: reorganização completa do repositório e do conjunto de comandos, agora com <strong>142 comandos</strong> no núcleo.</p>
+        <ul style="background:none;border:0;padding:0 0 0 20px">
+            <li>repositório limpo — documentação em <code>docs/</code>, exemplos em <code>exemplos/</code>, imagens em <code>imagens/</code>;</li>
+            <li>suíte de testes continua cobrindo tudo o que ficou (43 testes);</li>
+            <li>o restante — terminal, web full-stack, GUI, automação, banco de dados e IoT/ESP32 — segue igual, com os executáveis <code>TeoCode</code> e <code>TeoESP32</code> desta release.</li>
+        </ul>
+    </div>
+
+    <div id="novidades-v1-1-2" style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.1.2 — executáveis únicos!</h2>
+        <p>Na <strong>v1.1.2</strong>, a Téo virou <strong>dois executáveis de arquivo único</strong> (anexados à <a href="https://github.com/kakaroto757/teo-lang/releases/tag/v1.1.2">release</a>):</p>
+        <ul style="background:none;border:0;padding:0 0 0 20px">
+            <li><code>TeoCode</code> — o TEO CODE completo com o interpretador embutido: é só rodar e programar;</li>
+            <li><code>TeoESP32</code> — um ESP32 virtual separado: sobe um servidor que simula a placa (OLED/matriz em ASCII) para o <code>placa:</code> conectar.</li>
+        </ul>
+        <p>Gere os seus com <code>python3 criar_executaveis.py</code> — arquivo único, só biblioteca padrão.</p>
+    </div>
+
+    <div id="novidades-v1-1-1" style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.1.1 — estabilização!</h2>
+        <p>Na <strong>v1.1.1</strong>, pausa pra deixar tudo sólido depois da correria da v1.1.0:</p>
+        <ul style="background:none;border:0;padding:0 0 0 20px">
+            <li><strong>Suíte de testes</strong> (<code>tests/</code>, 41 testes com <code>unittest</code>) cobrindo cada categoria de comandos;</li>
+            <li><strong>Token no ESP32:</strong> defina <code>TOKEN_SECRETO</code> no firmware e conecte com <code>placa: "192.168.1.50" token="meu_segredo"</code>;</li>
+            <li><strong>Lote no IoT:</strong> <code>iniciar_lote:</code> + <code>enviar_lote:</code> mandam vários comandos numa requisição só — animações fluidas;</li>
+            <li>repositório limpo (docs só em <code>docs/</code>, exemplos só em <code>exemplos/</code>) e <strong>3 Tutoriais de 2 Minutos</strong> aqui embaixo.</li>
+        </ul>
+    </div>
+
+    <div id="novidades-v1-1-0" style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.1.0 — ESP32/IoT oficial!</h2>
+        <p>Na <strong>v1.1.0</strong>, a Téo ganhou o <strong>módulo oficial de IoT</strong>: <strong>28 comandos novos</strong> para controlar um ESP32 pela rede Wi-Fi.</p>
+        <ul style="background:none;border:0;padding:0 0 0 20px">
+            <li><code>placa:</code> conecta na placa pelo IP — ou <code>placa: "simulador"</code> para testar sem hardware, com OLED e matriz desenhados em ASCII no terminal;</li>
+            <li>pinos, PWM, pulso, RGB/NeoPixel, matriz de LED, display OLED SSD1306, servo, buzzer, relé e sensores (temperatura, umidade, distância, luminosidade, movimento);</li>
+            <li><strong>firmware pronto</strong> em <code>firmware_esp32/</code> (Arduino C++ e MicroPython) para gravar uma única vez no ESP32;</li>
+            <li>exemplo pronto: <code>exemplos/esp32_churrasco.teo</code> 🍖</li>
+        </ul>
+        <p>Total: <strong>155 comandos</strong> — e a v1.0.3 continua rodando igual, compatibilidade total.</p>
+    </div>
+
+    <div id="novidades-v1-0-3" style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.0.3 — o <code>var:</code> ficou consistente!</h2>
+        <p>Na <strong>v1.0.3</strong>, sugestão da comunidade virou recurso: o <code>var:</code> agora aceita
+        <strong>três formas de atribuir</strong>, todas equivalentes:</p>
+        <ul style="background:none;border:0;padding:0 0 0 20px">
+            <li><code>var: nome = valor</code> — a clássica, continua valendo igual;</li>
+            <li><code>var: nome &lt;- valor</code> — o <code>&lt;-</code> como sinônimo de <code>=</code>;</li>
+            <li><code>var: valor -&gt; nome</code> — a invertida, consistente com <code>ler: ... -&gt; nome</code>.</li>
+        </ul>
+        <p>Vale também com <code>variavel:</code>, passa no <code>--checar</code> e funciona no TEO CODE.
+        Programas da v1.0.2 continuam rodando igual — compatibilidade total.</p>
+    </div>
+
+    <div id="novidades-v1-0-2" style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.0.2 — conferir antes de rodar!</h2>
+        <p>Na <strong>v1.0.2</strong>, a Téo ganhou foco em produtividade e prevenção de erros:</p>
+        <ul style="background:none;border:0;padding:0 0 0 20px">
+            <li><code>python teo.py --checar arquivo.teo</code> — analisa a sintaxe <strong>sem executar</strong> e aponta linha por linha: blocos abertos sem <code>fim</code>, aspas não fechadas e comandos desconhecidos.</li>
+            <li><strong>"Você quis dizer...?"</strong> — digitou <code>ecs:</code> em vez de <code>esc:</code>? A Téo sugere o comando certo na hora.</li>
+            <li><strong>Busca na lista de comandos</strong> aqui embaixo, filtrando em tempo real enquanto você digita (ignora acentos).</li>
+        </ul>
+        <p>Compatível com a v1.0.1: seus programas antigos continuam rodando igual.</p>
+    </div>
+
+    <div style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:20px 0">
+        <h2 style="margin-top:0">🆕 Novidades da v1.0.1 — comandos por extenso!</h2>
+        <p>Na <strong>v1.0.1</strong>, todos os <strong>124 comandos</strong> ganharam uma
+        <strong>forma completa por extenso</strong> além da forma curta — as duas funcionam igual.
+        Exemplo lado a lado: <code>var:</code> / <code>variavel:</code> ·
+        <code>esc:</code> / <code>escreva:</code> · <code>rep:</code> / <code>repita:</code> ·
+        <code>func:</code> / <code>funcao:</code>. Digite do jeito que preferir!</p>
+        <p>Veja a página completa: <a href="v1.0.1.html">Novidades da v1.0.1</a></p>
+    </div>
+
+    <p>O blog é atualizado sempre que alguém fala de uma melhoria (e eu lembro de ver), então fique atento às atualizações!</p>
+    <p>A Téo é uma linguagem de programação direta e sem burocracia, onde você escreve comandos curtos sem precisar de dezenas de parênteses, chaves ou imports. Com ela dá para criar sites completos, bots de automação e bancos de dados em um único arquivo.</p>
+
+    
+    <h2>🚀 3 Tutoriais de 2 Minutos</h2>
+    <p>Nunca programou em Téo? Comece por aqui — três programinhas completos, do zero:</p>
+
+    <h3>1. Seu primeiro site</h3>
+    <ul>
+        <li>Crie <code>meu_site.teo</code>:
+            <pre style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px;overflow-x:auto">site: "Meu Site"
+front:
+    escreva: "Olá, mundo!"
+fim</pre>
+        </li>
+        <li>Rode <code>python teo.py meu_site.teo</code> e abra <code>http://localhost:8080</code> — site inteiro (front + back) num arquivo só.</li>
+    </ul>
+
+    <h3>2. Seu primeiro bot</h3>
+    <ul>
+        <li>Um bot de terminal que pergunta seu nome e responde de acordo:
+            <pre style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px;overflow-x:auto">ler: "Qual seu nome? " -&gt; nome
+se: nome == "Teo"
+    escreva: "Olá, criador!"
+senao:
+    escreva: "Olá, {nome}!"
+fim</pre>
+        </li>
+        <li>Rode <code>python teo.py bot.teo</code>, digite um nome e veja a resposta mudar.</li>
+    </ul>
+
+    <h3>3. Simulando um ESP32 (sem placa física)</h3>
+    <ul>
+        <li>Conecte no simulador, escreva no OLED virtual e acenda um pixel:
+            <pre style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px;overflow-x:auto">placa: "simulador"
+oled: "CHURRASCO"
+pixel: 1, 1, 255, 200, 0
+temperatura: -&gt; t
+escreva: t</pre>
+        </li>
+        <li>Rode <code>python teo.py esp32.teo</code> — o OLED e a matriz aparecem em ASCII no terminal. Com placa de verdade, troque <code>"simulador"</code> pelo IP dela.</li>
+    </ul>
+
+    <p>
+        <input id="busca-comandos" type="search"
+               placeholder="🔎 Buscar comando... (ex: escreva, calc, porta)"
+               style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#c9d1d9;font-size:16px">
+    </p>
+    <script>
+        function norm(s) {
+            return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        }
+        document.getElementById('busca-comandos').addEventListener('input', function (e) {
+            var termo = norm(e.target.value.trim());
+            document.querySelectorAll('#lista-comandos li').forEach(function (li) {
+                li.style.display = norm(li.textContent).includes(termo) ? '' : 'none';
+            });
+            document.querySelectorAll('#lista-comandos h3').forEach(function (h) {
+                var visivel = false;
+                var el = h.nextElementSibling;
+                while (el && el.tagName !== 'H3') {
+                    if (el.tagName === 'UL') {
+                        var algum = Array.prototype.some.call(
+                            el.querySelectorAll('li'),
+                            function (li) { return li.style.display !== 'none'; });
+                        el.style.display = algum ? '' : 'none';
+                        if (algum) { visivel = true; }
+                    }
+                    el = el.nextElementSibling;
+                }
+                h.style.display = visivel ? '' : 'none';
+            });
+        });
+    </script>
+
+    <div id="lista-comandos">
+<h2>Lista Completa dos Comandos da Téo</h2>
+
+    <h3>1. Núcleo e Memória</h3>
+    <ul>
+        <li><code>var:</code> / <code>variavel:</code> — Cria ou atualiza uma variável (ex: <code>var: nome = "Davi"</code>, <code>var: nome &lt;- "Davi"</code> ou <code>var: "Davi" -&gt; nome</code>)</li>
+        <li><code>{variavel}</code> — Coloca o valor da variável dentro de um texto</li>
+        <li><code>-&gt;</code> — Envia o resultado de um comando para dentro de uma variável</li>
+        <li><code>&lt;-</code> — Grava um valor dentro de um arquivo, lista ou banco</li>
+        <li><code>Comentários naturais</code> — Qualquer linha sem comando válido é ignorada</li>
+    </ul>
+
+    <h3>2. Controle de Fluxo e Funções</h3>
+    <ul>
+        <li><code>se:</code> / <code>condicao:</code> / <code>senao:</code> / <code>caso_contrario:</code> — Bloco condicional e alternativa</li>
+        <li><code>se acertar:</code> / <code>se_deu_certo:</code> / <code>se errar:</code> / <code>se_deu_errado:</code> — Atalho para o resultado do último <code>se:</code> / <code>condicao:</code></li>
+        <li><code>rep:</code> / <code>repita:</code> — Repete um bloco N vezes ou enquanto uma condição for verdadeira</li>
+        <li><code>func:</code> / <code>funcao:</code> — Define uma função reutilizável</li>
+        <li><code>fim</code> — Fecha qualquer bloco aberto</li>
+        <li><code>assinc:</code> / <code>assincrono:</code> / <code>sinc:</code> / <code>sincrono:</code> / <code>termine:</code> / <code>esperar_tudo:</code> — Controle de execução em segundo plano</li>
+    </ul>
+
+    <h3>3. Terminal, Entrada e Tempo</h3>
+    <ul>
+        <li><code>esc:</code> / <code>escreva:</code> / <code>esc tel:</code> / <code>escreva no terminal:</code> — Escreve uma mensagem na tela do terminal</li>
+        <li><code>ler:</code> / <code>leia:</code> / <code>ocu:</code> / <code>oculto:</code> — Lê texto digitado ou senha oculta no teclado</li>
+        <li><code>lim:</code> / <code>limpe:</code> — Limpa a tela do terminal</li>
+        <li><code>esp:</code> / <code>espere:</code> — Pausa a execução por X segundos</li>
+        <li><code>ale:</code> / <code>aleatorio:</code> — Sorteia um número inteiro no intervalo</li>
+        <li><code>horas:</code> / <code>que horas sao:</code> / <code>data:</code> / <code>data_de_hoje:</code> — Mostra ou guarda a hora e a data atual</li>
+        <li><code>true</code> / <code>false</code> — Valores booleanos</li>
+    </ul>
+
+    <h3>4. Banco de Dados Nativo (SQLite)</h3>
+    <ul>
+        <li><code>banco:</code> / <code>banco_de_dados:</code> — Abre ou cria um banco SQLite</li>
+        <li><code>gravar:</code> / <code>buscar:</code> — Salva ou consulta registros por chave</li>
+    </ul>
+
+    <h3>5. Criptografia, Texto e Matemática</h3>
+    <ul>
+        <li><code>calc:</code> / <code>calcule:</code> — Resolve expressões matemáticas</li>
+        <li><code>crip:</code> / <code>criptografe:</code> — Gera hash SHA-256 irreversível</li>
+        <li><code>juntar:</code> / <code>contem:</code> — Concatena textos ou verifica substrings</li>
+        <li><code>maiusculo:</code> / <code>em_maiusculo:</code> / <code>minusculo:</code> / <code>em_minusculo:</code> — Converte a caixa do texto</li>
+        <li><code>tamanho:</code> / <code>quantidade_de_caracteres:</code> / <code>fatiar:</code> / <code>limpar_texto:</code> / <code>limpe_o_texto:</code> — Conta, recorta e limpa strings</li>
+        <li><code>dividir:</code> / <code>cortar:</code> / <code>substituir:</code> / <code>trocar:</code> — Quebra texto em lista ou substitui trechos</li>
+    </ul>
+
+    <h3>6. Arquivos e Sistema</h3>
+    <ul>
+        <li><code>sal:</code> / <code>salve:</code> / <code>abr:</code> / <code>abra:</code> / <code>apa:</code> / <code>apague:</code> — Escreve, lê e apaga arquivos</li>
+        <li><code>not:</code> / <code>notifique:</code> / <code>som:</code> / <code>tocar_som:</code> / <code>sys:</code> / <code>executar:</code> — Notificações nativas, áudio e comandos shell</li>
+    </ul>
+
+    <h3>7. Web Full-Stack e Servidores</h3>
+    <ul>
+        <li><code>site:</code> / <code>pagina_web:</code> / <code>front:</code> / <code>frente:</code> / <code>back:</code> / <code>fundo:</code> — Estrutura completa de site num único arquivo</li>
+        <li><code>titulo:</code> / <code>titulo_principal:</code> / <code>texto:</code> / <code>texto_da_pagina:</code> / <code>campo:</code> / <code>campo_de_texto:</code> / <code>botao:</code> / <code>botao_web:</code> / <code>html:</code> / <code>codigo_html:</code> — Elementos visuais da página</li>
+        <li><code>servidor:</code> / <code>servidor_http:</code> / <code>serv:</code> / <code>servidor_web:</code> / <code>rota:</code> / <code>rota_do_site:</code> / <code>rota_arq:</code> / <code>rota_arquivo:</code> / <code>api:</code> / <code>rota_api:</code> — Rotas HTTP, arquivos estáticos e JSON</li>
+        <li><code>responder:</code> / <code>enviar_resposta:</code> / <code>param:</code> / <code>parametro:</code> / <code>pagina:</code> / <code>red:</code> / <code>redirecione:</code> / <code>ses:</code> / <code>sessao:</code> — Respostas, parâmetros, templates e sessões</li>
+        <li><code>ip:</code> / <code>endereco_ip:</code> / <code>bloq:</code> / <code>bloqueie:</code> / <code>web:</code> / <code>requisicao_web:</code> — Captura/bloqueio de IP e requisições GET</li>
+    </ul>
+
+    <h3>8. Interface Gráfica Desktop</h3>
+    <ul>
+        <li><code>esc jan:</code> / <code>escreva na janela:</code> / <code>sty:</code> / <code>estilo:</code> / <code>img:</code> / <code>imagem:</code> / <code>bot:</code> / <code>botao da janela:</code> — Janela gráfica, estilos, imagens e botões</li>
+        <li><code>posicao:</code> (<code>pos:</code>) / <code>fonte:</code> (<code>fnt:</code>) / <code>formatar:</code> (<code>fmt:</code>) — Posição e fonte do próximo elemento, na GUI e na web</li>
+    </ul>
+
+    <h3>9. Automação e Bots</h3>
+    <ul>
+        <li><code>mov:</code> / <code>mova:</code> / <code>cli:</code> / <code>clique:</code> / <code>dig:</code> / <code>digite:</code> / <code>tec:</code> / <code>pressione:</code> — Controle de mouse e teclado</li>
+        <li><code>cap:</code> / <code>capture:</code> / <code>nav:</code> / <code>navegue:</code> — Captura de tela e abertura de URLs</li>
+        <li><code>cada:</code> / <code>sempre:</code> / <code>parar_cada:</code> / <code>pare de repetir:</code> — Agendamento periódico de tarefas</li>
+        <li><code>whk:</code> / <code>webhook:</code> / <code>bot_tel:</code> / <code>bot_telegram:</code> / <code>resp:</code> / <code>responda:</code> — Webhooks e bots do Telegram</li>
+    </ul>
+
+    <h3>10. Listas, Erros e JSON</h3>
+    <ul>
+        <li><code>lista:</code> / <code>nova_lista:</code> / <code>add:</code> / <code>adicionar:</code> / <code>pegar:</code> / <code>para_cada:</code> / <code>para_cada_item:</code> — Criação e percurso de listas</li>
+        <li><code>tentar:</code> / <code>se_falhar:</code> / <code>se der erro:</code> — Tratamento de erros sem travar o programa</li>
+        <li><code>json_ler:</code> — Leitura de chaves aninhadas em JSON</li>
+    </ul>
+
+    <h3>11. Metaprogramação e Histórico</h3>
+    <ul>
+        <li><code>remet</code> / <code>macro:</code> / <code>comando_novo:</code> / <code>exec:</code> / <code>execute:</code> / <code>criar_prog:</code> / <code>criar_programa:</code> / <code>rodar:</code> / <code>importar:</code> — Histórico de comandos, macros e módulos</li>
+    </ul>
+
+    <h3>13. Administração Linux e LotL</h3>
+    <ul>
+        <li><code>sistema:</code> / <code>informacoes do sistema:</code> / <code>processos:</code> / <code>processos_ativos:</code> / <code>servicos:</code> / <code>env:</code> / <code>ambiente:</code> / <code>cron:</code> / <code>agendamento:</code> — Diagnóstico e monitoramento do sistema</li>
+        <li><code>portas:</code> / <code>portas_abertas:</code> / <code>varrer_portas:</code> / <code>varrer as portas:</code> / <code>rede_scan:</code> / <code>varredura_rede:</code> / <code>info_host:</code> / <code>info do host:</code> — Inspeção de rede e portas locais</li>
+        <li><code>buscar_arq:</code> / <code>buscar_arquivo:</code> / <code>filtrar:</code> / <code>filtrar_linhas:</code> / <code>coluna:</code> / <code>extrair_coluna:</code> / <code>pipe:</code> / <code>canalizar:</code> — Busca e filtragem estilo Unix</li>
+        <li><code>permissoes:</code> / <code>permissao_mundo:</code> / <code>permissao_publica:</code> / <code>hash_arq:</code> / <code>hash do arquivo:</code> / <code>auditar_senha:</code> / <code>auditar a senha:</code> — Auditoria de integridade e senhas</li>
+        <li><code>--repl</code> / Modo Hacker (F12) — Console híbrido Téo + Bash</li>
+    </ul>
+
+    <h3>14. IoT / ESP32 (v1.1.0)</h3>
+    <ul>
+        <li><code>placa:</code> / <code>conectar_placa:</code> / <code>status_placa:</code> / <code>ip_placa:</code> / <code>reiniciar_placa:</code> / <code>desconectar_placa:</code> — Conexão com a placa (ou <code>"simulador"</code>)</li>
+        <li><code>pino:</code> / <code>ler_pino:</code> / <code>analogico:</code> / <code>pwm:</code> / <code>pulso:</code> — Pinos digitais, analógicos, PWM e pulsos</li>
+        <li><code>led:</code> / <code>rgb:</code> / <code>pixel:</code> / <code>matriz:</code> / <code>limpar_led:</code> / <code>brilho:</code> — LEDs, NeoPixel e pixel art</li>
+        <li><code>oled:</code> / <code>oled_pos:</code> / <code>oled_limpar:</code> / <code>oled_desenho:</code> — Display OLED SSD1306</li>
+        <li><code>temperatura:</code> / <code>umidade:</code> / <code>distancia:</code> / <code>servo:</code> / <code>buzzer:</code> / <code>rele:</code> / <code>luminosidade:</code> / <code>movimento:</code> — Sensores e atuadores</li>
+    </ul>
+
+        </div>
+
+    <h2>Comentários e Sugestões</h2>
+    <p>Tem alguma ideia de comando novo ou achou algum bug na Téo? Deixe seu comentário abaixo usando sua conta do GitHub!</p>
+
+    <script src="https://giscus.app/client.js"
+            data-repo="kakaroto757/teo-lang"
+            data-repo-id="R_kgDOWNoPZw"
+            data-category="General"
+            data-category-id="DIC_kwDOWNoPZ84DNHFO"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="dark"
+            data-lang="pt"
+            crossorigin="anonymous"
+            async>
+    </script>
+</body>
+</html>
+

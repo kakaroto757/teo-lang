@@ -1,0 +1,18 @@
+Uma janela estilizada feita com poucas linhas de Téo
+A janela abre sozinha no primeiro comando visual.
+
+func: dizer_ola
+    esc tel: "Olá! O botão do Téo funcionou."
+fim
+
+sty: cor="branco", fundo="azul", tamanho=24
+esc jan: "Bem-vindo ao Téo!"
+
+sty: cor="preto", fundo="branco", tamanho=16
+esc jan: "Esta janela foi criada com comandos curtos."
+
+A imagem abaixo fica na mesma pasta deste arquivo.
+img: foto.png
+
+sty: cor="branco", fundo="verde", tamanho=18
+bot: "Dizer olá" -> dizer_ola

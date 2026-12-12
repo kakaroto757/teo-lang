@@ -1,0 +1,22 @@
+Site de exemplo do Téo
+Tela de login web feita 100% em Téo.
+
+site: "Cofre Téo" porta=8080
+
+front:
+    titulo: "Cofre Téo"
+    texto: "Digite a senha para abrir o cofre."
+    campo: "Senha" -> senha
+    botao: "Abrir cofre" -> abrir_cofre
+fim
+
+back:
+    func: abrir_cofre
+        se: senha == "1234"
+            responder: "Acesso liberado! O café é nosso."
+        senao:
+            sal: "acessos.txt" <- "Tentativa de acesso com senha errada"
+            responder: "Senha incorreta. Tente de novo."
+        fim
+    fim
+fim

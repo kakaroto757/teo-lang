@@ -1,0 +1,43 @@
+Sistema Pro - exemplo completo de banco, hash, IP e web no Téo
+Abra este arquivo no Téo Code para ver todas as cores do destaque.
+
+site: "Sistema Pro" porta=8082
+banco: "sistema_pro.db"
+
+front:
+    titulo: "Sistema Pro"
+    texto: "Cadastre uma senha e depois entre com ela."
+    campo: "Usuário" -> usuario
+    campo: "Senha" -> senha
+    botao: "Cadastrar" -> cadastrar
+    botao: "Entrar" -> entrar
+fim
+
+back:
+    func: cadastrar
+        buscar: "usuarios", usuario -> existente
+        se: existente != ""
+            responder: "Este usuário já existe. Escolha outro nome."
+        senao:
+            crip: senha -> senha_hash
+            gravar: "usuarios", usuario <- senha_hash
+            responder: "Usuário cadastrado com sucesso. Agora clique em Entrar."
+        fim
+    fim
+
+    func: entrar
+        buscar: "usuarios", usuario -> salvo
+        crip: senha -> senha_hash
+        ip: -> visitante
+        se: salvo == ""
+            responder: "Usuário não encontrado. Cadastre-se primeiro."
+        senao:
+            se: salvo == senha_hash
+                ses: "usuario" <- usuario
+                responder: "Bem-vindo, " + usuario + "! Seu IP é " + visitante
+            senao:
+                responder: "Senha incorreta. Tente de novo."
+            fim
+        fim
+    fim
+fim

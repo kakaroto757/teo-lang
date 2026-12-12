@@ -1,0 +1,7 @@
+Site separado em arquivos, montado pelo importar:
+principal.teo so liga o site e junta as pecas.
+
+site: "Site Separado" porta=8091
+
+importar: "front.teo"
+importar: "back.teo"

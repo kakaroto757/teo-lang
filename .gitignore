@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Ambientes virtuais e builds
+.venv/
+venv/
+dist/
+*.pyc
+
+# Bancos de dados locais
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Temporários e lixo de trabalho
+*.save
+.DS_Store
+tentativa
+
+# Arquivos pessoais/de teste do autor (não vão para o repositório)
+teste.cs
+teste.teo
+tei.teo
+print.teo
+marleyano.teo
+esc siuu.teo
+banco super bolado.teo
+cofre.pro
+
+# Scripts pessoais de teste do autor
+felipinho quebrador de codigos.teo
+teste hacker branco.teo

@@ -1,0 +1,148 @@
+{
+  "name": "teo-language",
+  "displayName": "Téo",
+  "description": "Suporte à linguagem Téo: destaque, snippets, previsão fantasma (ghost text), execução e debug nativo de arquivos .teo.",
+  "version": "0.2.0",
+  "publisher": "teo-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "teo",
+    "linguagem",
+    "portugues"
+  ],
+  "activationEvents": [
+    "onLanguage:teo",
+    "onCommand:teo.run",
+    "onCommand:teo.debug",
+    "onDebug"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "teo",
+        "aliases": [
+          "Téo",
+          "Teo"
+        ],
+        "extensions": [
+          ".teo"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "teo",
+        "scopeName": "source.teo",
+        "path": "./syntaxes/teo.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "teo",
+        "path": "./snippets/teo.json"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "teo",
+        "label": "Téo",
+        "languages": [
+          "teo"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Arquivo .teo que será depurado."
+              },
+              "teoPath": {
+                "type": "string",
+                "description": "Caminho do teo.py."
+              },
+              "pythonPath": {
+                "type": "string",
+                "description": "Executável Python usado para rodar o interpretador."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "teo",
+            "request": "launch",
+            "name": "Téo: Depurar arquivo atual",
+            "program": "${file}",
+            "teoPath": "${workspaceFolder}/teo.py"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Téo: Depurar arquivo atual",
+            "description": "Depura o arquivo .teo aberto.",
+            "body": {
+              "type": "teo",
+              "request": "launch",
+              "name": "Téo: Depurar arquivo atual",
+              "program": "${file}",
+              "teoPath": "${workspaceFolder}/teo.py"
+            }
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "teo.run",
+        "title": "Executar arquivo atual",
+        "category": "Téo"
+      },
+      {
+        "command": "teo.debug",
+        "title": "Depurar arquivo atual",
+        "category": "Téo"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "teo.run",
+          "when": "resourceLangId == teo",
+          "group": "navigation"
+        },
+        {
+          "command": "teo.debug",
+          "when": "resourceLangId == teo",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Téo",
+      "properties": {
+        "teo.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Executável Python usado para rodar o interpretador."
+        },
+        "teo.interpreterPath": {
+          "type": "string",
+          "default": "",
+          "description": "Caminho do teo.py. Vazio = procura teo.py na raiz do workspace e nas pastas acima do arquivo .teo."
+        }
+      }
+    }
+  }
+}

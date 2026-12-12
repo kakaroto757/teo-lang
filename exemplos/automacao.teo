@@ -1,0 +1,6 @@
+Exemplo de automação do Téo
+Espera dois segundos, tira um print da tela e avisa no desktop.
+
+esp: 2
+cap: "print.png"
+not: "Print salvo em print.png"
