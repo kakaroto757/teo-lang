@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.2.3-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.3.0-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -25,13 +25,17 @@
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
 
-## Novidades da v1.2.3 — app Android de verdade (APK)
+## Novidades da v1.3.0 — TEO CODE em todo sistema
 
-- **`TeoCode-Android.apk`** anexo à release: o TEO CODE Mobile empacotado —
-  casca Android (WebView) com editor + mini-interpretador embutidos, tudo
-  offline. Instale com `adb install -r` ou copiando o `.apk` pro celular.
-- Fonte em `android/` (`MainActivity.java`, manifest, ícones) e build
-  reproduzível com `bash android/gerar_apk.sh` (JDK + SDK, sem Gradle).
+Pacotes prontos do TEO CODE para cada sistema (anexos da release):
+
+- **Windows:** `TeoCode.exe` de dois cliques + `Teo-Windows.zip` (`.bat` + `.pyz`);
+- **Arch Linux:** `TeoCode-Arch.pkg.tar.zst` (instalável com `pacman -U`; fonte em `pacotes/arch/`);
+- **Ubuntu/Mint:** `TeoCode-Ubuntu-Mint.deb` (`sudo dpkg -i ...`);
+- **macOS:** `TeoCode-macOS.zip` com o `TeoCode.app` (descompacte e dê dois cliques);
+- **Linux genérico:** o executável único `TeoCode` (zipapp).
+
+Tudo é gerado por `python3 criar_executaveis.py`. Nenhum comando ou sintaxe mudou (142 no núcleo).
 
 ## Novidades da v1.2.2 — executáveis Windows de verdade
 
@@ -44,11 +48,6 @@
 
 - **Windows:** pacote `Teo-Windows.zip` na release — `TeoCode.bat` /
   `TeoESP32.bat` de dois cliques + os `.pyz` (requer só o Python instalado).
-- **Android (celular):** **TEO CODE Mobile** — web app instalável em
-  [kakaroto757.github.io/teo-lang/app.html](https://kakaroto757.github.io/teo-lang/app.html)
-  com editor e mini-interpretador Téo em JavaScript (`docs/teo-mini.js`),
-  pra escrever e rodar programinhas direto do navegador (menu →
-  "Adicionar à tela inicial" vira app).
 - `criar_executaveis.py` agora gera também o pacote Windows de uma vez.
 
 ## Novidades da v1.2.0

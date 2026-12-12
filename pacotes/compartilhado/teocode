@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /usr/lib/teo-lang/teo_code.py "$@"

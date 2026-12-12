@@ -1,0 +1,25 @@
+# Mantenedor: kakaroto757 — Téo (TEO CODE + interpretador)
+pkgname=teo-lang
+pkgver=1.3.0
+pkgrel=1
+pkgdesc="Linguagem de programação direta + TEO CODE (IDE)"
+arch=('any')
+url="https://github.com/kakaroto757/teo-lang"
+license=('MIT')
+depends=('python' 'tk')
+makedepends=()
+source=()
+sha256sums=()
+
+package() {
+  local raiz="$startdir/../.."
+  install -d "$pkgdir/usr/lib/teo-lang" \
+             "$pkgdir/usr/bin" \
+             "$pkgdir/usr/share/pixmaps" \
+             "$pkgdir/usr/share/applications"
+  cp "$raiz"/teo.py "$raiz"/mod_*.py "$raiz"/teo_code.py "$pkgdir/usr/lib/teo-lang/"
+  cp "$raiz/pacotes/compartilhado/teocode" "$pkgdir/usr/bin/teocode"
+  cp "$raiz/pacotes/compartilhado/teocode.desktop" "$pkgdir/usr/share/applications/"
+  cp "$raiz/imagens/teo-logo.png" "$pkgdir/usr/share/pixmaps/teocode.png"
+  chmod +x "$pkgdir/usr/bin/teocode"
+}

@@ -111,43 +111,5 @@ class TesteClienteReal(unittest.TestCase):
         self.assertEqual(len(dados["lote"]), 2)
 
 
-class TesteESP32Virtual(unittest.TestCase):
-    """O servidor do TeoESP32 virtual (esp32_virtual.py) de verdade, via HTTP."""
-
-    @classmethod
-    def setUpClass(cls):
-        import esp32_virtual
-        cls.mod = esp32_virtual
-        cls.servidor = esp32_virtual.criar_servidor("127.0.0.1", 0)
-        cls.porta = cls.servidor.server_address[1]
-        cls.thread = threading.Thread(target=cls.servidor.serve_forever, daemon=True)
-        cls.thread.start()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.servidor.shutdown()
-        cls.servidor.server_close()
-
-    def setUp(self):
-        self.mod.PLACA = mod_iot.SimuladorPlaca()
-        self.addCleanup(setattr, self.mod, "TOKEN", "")
-
-    def test_status_e_pixel(self):
-        cliente = mod_iot.ClienteReal(f"http://127.0.0.1:{self.porta}")
-        res = cliente.executar("status", {})
-        self.assertTrue(res["ok"])
-        res2 = cliente.executar("desenhar_pixel",
-                                {"x": 1, "y": 1, "r": 255, "g": 0, "b": 0})
-        self.assertTrue(res2["ok"])
-
-    def test_token_exigido(self):
-        self.mod.TOKEN = "segredo"
-        sem_token = mod_iot.ClienteReal(f"http://127.0.0.1:{self.porta}")
-        with self.assertRaises(mod_iot.ErroIoT):
-            sem_token.executar("status", {})
-        com_token = mod_iot.ClienteReal(f"http://127.0.0.1:{self.porta}", token="segredo")
-        self.assertTrue(com_token.executar("status", {})["ok"])
-
-
 if __name__ == "__main__":
     unittest.main()

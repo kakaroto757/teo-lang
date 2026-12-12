@@ -266,8 +266,6 @@ CATEGORIAS_COMANDOS = [
     ("Metaprogramação e Histórico",
      ["inline aninhados", "remet", "macro", "exec", "criar_prog", "rodar",
       "importar"]),
-    ("Mobile / Android (planejado)",
-     ["app", "toque", "card", "vibrar", "apk", "arma"]),
     ("Listas, Erros e JSON",
      ["lista", "add", "pegar", "para_cada", "tentar", "se_falhar",
       "json_ler"]),
