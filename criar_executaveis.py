@@ -24,6 +24,7 @@ import shutil
 import stat
 import tempfile
 import zipapp
+import zipfile
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(RAIZ, "dist")
@@ -69,9 +70,41 @@ def montar(nome: str, arquivos: list[str], main_code: str) -> str:
         shutil.rmtree(palco, ignore_errors=True)
 
 
+def montar_windows():
+    """Pacote Windows: .pyz (sem shebang) + .bat de dois cliques, num .zip só."""
+    pasta = os.path.join(RAIZ, "dist-windows")
+    os.makedirs(pasta, exist_ok=True)
+    for nome, arquivos, main_code in (
+            ("TeoCode.pyz", MODULOS + ["teo_code.py"], MAIN_TEOC),
+            ("TeoESP32.pyz", ["mod_iot.py", "esp32_virtual.py"], MAIN_ESP32)):
+        palco = tempfile.mkdtemp(prefix="teo_build_win_")
+        try:
+            for arq in arquivos:
+                shutil.copy(os.path.join(RAIZ, arq), os.path.join(palco, arq))
+            with open(os.path.join(palco, "__main__.py"), "w", encoding="utf-8") as f:
+                f.write(main_code)
+            alvo = os.path.join(pasta, nome)
+            if os.path.exists(alvo):
+                os.remove(alvo)
+            zipapp.create_archive(palco, alvo, compressed=True)  # .pyz puro (Windows)
+        finally:
+            shutil.rmtree(palco, ignore_errors=True)
+    for arq in ("TeoCode.bat", "TeoESP32.bat", "LEIA-ME-Windows.txt"):
+        shutil.copy(os.path.join(RAIZ, "windows", arq), os.path.join(pasta, arq))
+    os.makedirs(DIST, exist_ok=True)
+    zipalvo = os.path.join(DIST, "Teo-Windows.zip")
+    if os.path.exists(zipalvo):
+        os.remove(zipalvo)
+    with zipfile.ZipFile(zipalvo, "w", zipfile.ZIP_DEFLATED) as z:
+        for arq in sorted(os.listdir(pasta)):
+            z.write(os.path.join(pasta, arq), arq)
+    print(f"Teo-Windows.zip -> {zipalvo} ({os.path.getsize(zipalvo) / 1024:.0f} KB)")
+
+
 def main():
     montar("TeoCode", MODULOS + ["teo_code.py"], MAIN_TEOC)
     montar("TeoESP32", ["mod_iot.py", "esp32_virtual.py"], MAIN_ESP32)
+    montar_windows()
     print()
     print("Pronto! Rode:  ./dist/TeoCode   e   ./dist/TeoESP32 --porta=8080")
 

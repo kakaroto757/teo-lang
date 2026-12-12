@@ -1,0 +1,23 @@
+Téo no Windows — pacote pronto
+================================
+
+Conteúdo desta pasta:
+- TeoCode.pyz    : o TEO CODE completo (editor + interpretador) num arquivo só
+- TeoCode.bat    : lançamento de dois cliques do TeoCode (acha o Python sozinho)
+- TeoESP32.pyz   : o ESP32 virtual (servidor /cmd) num arquivo só
+- TeoESP32.bat   : lançamento do TeoESP32 (aceita --porta=8080)
+- LEIA-ME-Windows.txt : este arquivo
+
+Única coisa necessária: Python 3.10+ instalado
+(python.org, marcando "Add python.exe to PATH" e "tcl/tk and Tk").
+O núcleo da Téo não tem nenhuma outra dependência.
+
+Como usar:
+1. Dê dois cliques em TeoCode.bat — o TEO CODE abre.
+2. (Opcional) Dê dois cliques em TeoESP32.bat para subir o ESP32 virtual e,
+   num programa Téo, conecte com:  placa: "127.0.0.1:8080"
+
+Quer um .exe de verdade? Na sua máquina Windows, com o PyInstaller instalado
+(`pip install pyinstaller`), rode:
+    pyinstaller --onefile --windowed --name TeoCode teo_code.py
+(ver criar_executaveis.py na raiz do repositório para o modo zipapp atual).
