@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.3.0-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.3.1-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -24,6 +24,14 @@
 > — a referência completa dos 142 comandos por categoria (com exemplos, busca e
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
+
+## Novidades da v1.3.1 — pacotes para as distros de programador
+
+- **Fedora e openSUSE:** `.rpm` prontos na release (spec em `pacotes/fedora/`);
+- **Slackware:** `TeoCode-Slackware.tgz` (`installpkg`);
+- **NixOS:** flake + derivação em `pacotes/nixos/`;
+- **Gentoo:** ebuild em `pacotes/gentoo/` (copie para seu overlay e `emerge teo-lang`);
+- Arch, Ubuntu/Mint (Debian) e demais pacotes da v1.3.0 continuam.
 
 ## Novidades da v1.3.0 — TEO CODE em todo sistema
 
