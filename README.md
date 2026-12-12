@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.2.2-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.2.3-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -24,6 +24,14 @@
 > — a referência completa dos 142 comandos por categoria (com exemplos, busca e
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
+
+## Novidades da v1.2.3 — app Android de verdade (APK)
+
+- **`TeoCode-Android.apk`** anexo à release: o TEO CODE Mobile empacotado —
+  casca Android (WebView) com editor + mini-interpretador embutidos, tudo
+  offline. Instale com `adb install -r` ou copiando o `.apk` pro celular.
+- Fonte em `android/` (`MainActivity.java`, manifest, ícones) e build
+  reproduzível com `bash android/gerar_apk.sh` (JDK + SDK, sem Gradle).
 
 ## Novidades da v1.2.2 — executáveis Windows de verdade
 
