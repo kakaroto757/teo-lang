@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.3.2-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.3.3-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -24,6 +24,12 @@
 > — a referência completa dos 142 comandos por categoria (com exemplos, busca e
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
+
+## Novidades da v1.3.3 — docs dos pacotes novos
+
+- Blog e documentação ganharam a seção **"Baixar por sistema"** com todos os
+  pacotes novos (Fedora, openSUSE, Slackware, NixOS e Gentoo, além de Arch,
+  Ubuntu/Mint, Windows e macOS) e o comando de instalação de cada distro.
 
 ## Novidades da v1.3.2 — docs atualizados
 
@@ -189,6 +195,26 @@ sudo pacman -S tk python-pillow mpv libnotify xdotool scrot   # GUI, som, notifi
 > O núcleo da Téo **não tem nenhuma dependência obrigatória** (só biblioteca
 > padrão do Python, 3.10+). `requirements.txt` lista apenas os opcionais
 > (Pillow para imagens na GUI).
+
+### Pacotes prontos por sistema
+
+Sem clonar nem instalar nada manualmente — baixe o pacote do seu sistema na
+[última release](https://github.com/kakaroto757/teo-lang/releases/latest):
+
+| Sistema | Arquivo | Instalar |
+|---|---|---|
+| Windows | `TeoCode.exe` / `Teo-Windows.zip` | dois cliques |
+| Arch Linux | `TeoCode-Arch.pkg.tar.zst` | `sudo pacman -U TeoCode-Arch.pkg.tar.zst` |
+| Ubuntu / Mint / Debian | `TeoCode-Ubuntu-Mint.deb` | `sudo dpkg -i TeoCode-Ubuntu-Mint.deb` |
+| Fedora | `TeoCode-Fedora.rpm` | `sudo dnf install ./TeoCode-Fedora.rpm` |
+| openSUSE | `TeoCode-openSUSE.rpm` | `sudo zypper install ./TeoCode-openSUSE.rpm` |
+| Slackware | `TeoCode-Slackware.tgz` | `sudo installpkg TeoCode-Slackware.tgz` |
+| NixOS | flake em `pacotes/nixos/` | `nix run github:kakaroto757/teo-lang#teo-code` |
+| Gentoo | ebuild em `pacotes/gentoo/` | copiar p/ overlay + `emerge teo-lang` |
+| macOS | `TeoCode-macOS.zip` | descompactar e abrir o `TeoCode.app` |
+| Linux genérico | `TeoCode` | `./TeoCode` (só requer Python 3.10+) |
+
+Todos gerados por `python3 criar_executaveis.py` a partir deste repo.
 
 ### Rodar scripts
 

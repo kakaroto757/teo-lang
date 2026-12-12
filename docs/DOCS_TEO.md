@@ -87,13 +87,34 @@ esc: "Linguagem criada por {criador}!"
 - **Repositório oficial:** estrutura pronta para publicação no GitHub (`github.com/<seu-usuario>/teo-lang`)
 - **IDE e executor:** Téo Code (`teo_code.py`) e motor `teo` (`~/teo/teo.py`)
 - **Suporte a Python no TEO CODE:** o explorador lista `.py`, com destaque de sintaxe Python (palavras-chave, strings, comentários), ghost text de palavras-chave/builtins e F5 executando o `.py` direto no terminal integrado — dá para editar e testar o próprio `teo.py`/`teo_code.py` por dentro do editor.
-- **Portabilidade Linux/Windows:** instaladores `instalar_linux.sh` (detecta pacman/apt/dnf/zypper/xbps/apk e usa os nomes de pacote de cada distro) e `instalar_windows.bat` (aceita o lançador `py` ou `python`), terminal do Téo Code por pipes no Windows, áudio/notificação nativos por sistema e `--build` multiplataforma (zipapp no Linux; `.exe` via PyInstaller ou `.pyz`+`.bat` no Windows). Detalhes em `PORTABILIDADE.md`.
+- **Portabilidade Linux/Windows:** instaladores `instalar_linux.sh` (detecta pacman/apt/dnf/zypper/xbps/apk e usa os nomes de pacote de cada distro) e `instalar_windows.bat` (aceita o lançador `py` ou `python`), terminal do Téo Code por pipes no Windows, áudio/notificação nativos por sistema e `--build` multiplataforma (zipapp no Linux; `.exe` via PyInstaller ou `.pyz`+`.bat` no Windows). Detalhes em `docs/PORTABILIDADE.md`.
 
 ```bash
 python ~/teo/teo.py arquivo.teo          # roda direto
 python ~/teo/teo.py --depurar arquivo.teo # depurador de terminal
 python ~/teo/teo_code.py                  # abre a IDE
 ```
+
+### Pacotes prontos por sistema (v1.3.x)
+
+Baixe o arquivo da sua distro na [página de releases](https://github.com/kakaroto757/teo-lang/releases)
+(todos gerados por `python3 criar_executaveis.py`; fontes em `pacotes/`):
+
+| Sistema | Arquivo | Como instalar |
+|---|---|---|
+| Windows | `TeoCode.exe` (ou `Teo-Windows.zip`) | dois cliques no `.exe` |
+| Arch Linux | `TeoCode-Arch.pkg.tar.zst` | `sudo pacman -U TeoCode-Arch.pkg.tar.zst` |
+| Ubuntu / Mint / Debian | `TeoCode-Ubuntu-Mint.deb` | `sudo dpkg -i TeoCode-Ubuntu-Mint.deb` |
+| Fedora | `TeoCode-Fedora.rpm` | `sudo dnf install ./TeoCode-Fedora.rpm` |
+| openSUSE | `TeoCode-openSUSE.rpm` | `sudo zypper install ./TeoCode-openSUSE.rpm` |
+| Slackware | `TeoCode-Slackware.tgz` | `sudo installpkg TeoCode-Slackware.tgz` |
+| NixOS | flake em `pacotes/nixos/` | `nix run github:kakaroto757/teo-lang#teo-code` |
+| Gentoo | ebuild em `pacotes/gentoo/` | copiar para um overlay e `emerge teo-lang` |
+| macOS | `TeoCode-macOS.zip` | descompactar e abrir o `TeoCode.app` (1ª vez: botão direito → Abrir) |
+| Linux genérico | `TeoCode` | `./TeoCode` (requer só Python 3.10+) |
+
+Todos instalam o mesmo conteúdo: comando `teocode` + módulos em
+`/usr/lib/teo-lang/` + atalho no menu de aplicativos.
 
 ---
 

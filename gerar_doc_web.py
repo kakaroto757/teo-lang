@@ -248,7 +248,7 @@ def main():
 <body>
 <header class="topo">
   <div class="logo"><span class="bola">T</span> Téo
-    <small>v1.3.2</small></div>
+    <small>v1.3.3</small></div>
   <nav>
     <a href="#parte-1-sobre-a-teo-visao-geral-e-arquitetura">Visão geral</a>
     <a href="#parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">Biblioteca padrão</a>

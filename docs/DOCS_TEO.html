@@ -78,7 +78,7 @@ hr { border: none; border-top: 1px solid #e3e3e3; margin: 28px 0; }
 <body>
 <header class="topo">
   <div class="logo"><span class="bola">T</span> Téo
-    <small>v1.3.2</small></div>
+    <small>v1.3.3</small></div>
   <nav>
     <a href="#parte-1-sobre-a-teo-visao-geral-e-arquitetura">Visão geral</a>
     <a href="#parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">Biblioteca padrão</a>
@@ -94,6 +94,7 @@ hr { border: none; border-top: 1px solid #e3e3e3; margin: 28px 0; }
 <div class="cat">2. Escalabilidade e Desempenho</div>
 <div class="cat">3. Vantagens e Ecossistema</div>
 <div class="cat">4. Recursos Oficiais</div>
+<a class="cmd" href="#pacotes-prontos-por-sistema-v1-3-x">Pacotes prontos por sistema (v1.3.x)</a>
 <a class="cmd" href="#parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">PARTE 2: BIBLIOTECA PADRÃO (CATÁLOGO COMPLETO POR TIPO DE COMANDO)</a>
 <div class="cat">1. Núcleo e Memória</div>
 <a class="cmd" href="#var">var:</a>
@@ -279,10 +280,14 @@ esc: &quot;Linguagem criada por {criador}!&quot;</code></pre>
 <ul class="ficha"><li><strong>Biblioteca padrão (Standard Library):</strong> já vem equipada nativamente com módulos</li></ul>
 <p>integrados para terminal, SQLite, criptografia SHA-256, manipulação de arquivos, servidor HTTP full-stack (<code>front:</code>/<code>back:</code>), GUI desktop, bots (Discord/Telegram) e automação de desktop.</p>
 <h2 id="4-recursos-oficiais">4. Recursos Oficiais<a class="ancora" href="#4-recursos-oficiais">#</a></h2>
-<ul class="ficha"><li><strong>Site e documentação:</strong> <code>~/teo/docs/DOCS_TEO.md</code> (Documentação Local Oficial)</li><li><strong>Repositório oficial:</strong> estrutura pronta para publicação no GitHub (<code>github.com/&lt;seu-usuario&gt;/teo-lang</code>)</li><li><strong>IDE e executor:</strong> Téo Code (<code>teo_code.py</code>) e motor <code>teo</code> (<code>~/teo/teo.py</code>)</li><li><strong>Suporte a Python no TEO CODE:</strong> o explorador lista <code>.py</code>, com destaque de sintaxe Python (palavras-chave, strings, comentários), ghost text de palavras-chave/builtins e F5 executando o <code>.py</code> direto no terminal integrado — dá para editar e testar o próprio <code>teo.py</code>/<code>teo_code.py</code> por dentro do editor.</li><li><strong>Portabilidade Linux/Windows:</strong> instaladores <code>instalar_linux.sh</code> (detecta pacman/apt/dnf/zypper/xbps/apk e usa os nomes de pacote de cada distro) e <code>instalar_windows.bat</code> (aceita o lançador <code>py</code> ou <code>python</code>), terminal do Téo Code por pipes no Windows, áudio/notificação nativos por sistema e <code>--build</code> multiplataforma (zipapp no Linux; <code>.exe</code> via PyInstaller ou <code>.pyz</code>+<code>.bat</code> no Windows). Detalhes em <code>PORTABILIDADE.md</code>.</li></ul>
+<ul class="ficha"><li><strong>Site e documentação:</strong> <code>~/teo/docs/DOCS_TEO.md</code> (Documentação Local Oficial)</li><li><strong>Repositório oficial:</strong> estrutura pronta para publicação no GitHub (<code>github.com/&lt;seu-usuario&gt;/teo-lang</code>)</li><li><strong>IDE e executor:</strong> Téo Code (<code>teo_code.py</code>) e motor <code>teo</code> (<code>~/teo/teo.py</code>)</li><li><strong>Suporte a Python no TEO CODE:</strong> o explorador lista <code>.py</code>, com destaque de sintaxe Python (palavras-chave, strings, comentários), ghost text de palavras-chave/builtins e F5 executando o <code>.py</code> direto no terminal integrado — dá para editar e testar o próprio <code>teo.py</code>/<code>teo_code.py</code> por dentro do editor.</li><li><strong>Portabilidade Linux/Windows:</strong> instaladores <code>instalar_linux.sh</code> (detecta pacman/apt/dnf/zypper/xbps/apk e usa os nomes de pacote de cada distro) e <code>instalar_windows.bat</code> (aceita o lançador <code>py</code> ou <code>python</code>), terminal do Téo Code por pipes no Windows, áudio/notificação nativos por sistema e <code>--build</code> multiplataforma (zipapp no Linux; <code>.exe</code> via PyInstaller ou <code>.pyz</code>+<code>.bat</code> no Windows). Detalhes em <code>docs/PORTABILIDADE.md</code>.</li></ul>
 <pre><button class="copiar" type="button">copiar</button><code>python ~/teo/teo.py arquivo.teo          # roda direto
 python ~/teo/teo.py --depurar arquivo.teo # depurador de terminal
 python ~/teo/teo_code.py                  # abre a IDE</code></pre>
+<h3 id="pacotes-prontos-por-sistema-v1-3-x">Pacotes prontos por sistema (v1.3.x)<a class="ancora" href="#pacotes-prontos-por-sistema-v1-3-x">#</a></h3>
+<p>Baixe o arquivo da sua distro na [página de releases](https://github.com/kakaroto757/teo-lang/releases) (todos gerados por <code>python3 criar_executaveis.py</code>; fontes em <code>pacotes/</code>):</p>
+<p>| Sistema | Arquivo | Como instalar | |---|---|---| | Windows | <code>TeoCode.exe</code> (ou <code>Teo-Windows.zip</code>) | dois cliques no <code>.exe</code> | | Arch Linux | <code>TeoCode-Arch.pkg.tar.zst</code> | <code>sudo pacman -U TeoCode-Arch.pkg.tar.zst</code> | | Ubuntu / Mint / Debian | <code>TeoCode-Ubuntu-Mint.deb</code> | <code>sudo dpkg -i TeoCode-Ubuntu-Mint.deb</code> | | Fedora | <code>TeoCode-Fedora.rpm</code> | <code>sudo dnf install ./TeoCode-Fedora.rpm</code> | | openSUSE | <code>TeoCode-openSUSE.rpm</code> | <code>sudo zypper install ./TeoCode-openSUSE.rpm</code> | | Slackware | <code>TeoCode-Slackware.tgz</code> | <code>sudo installpkg TeoCode-Slackware.tgz</code> | | NixOS | flake em <code>pacotes/nixos/</code> | <code>nix run github:kakaroto757/teo-lang#teo-code</code> | | Gentoo | ebuild em <code>pacotes/gentoo/</code> | copiar para um overlay e <code>emerge teo-lang</code> | | macOS | <code>TeoCode-macOS.zip</code> | descompactar e abrir o <code>TeoCode.app</code> (1ª vez: botão direito → Abrir) | | Linux genérico | <code>TeoCode</code> | <code>./TeoCode</code> (requer só Python 3.10+) |</p>
+<p>Todos instalam o mesmo conteúdo: comando <code>teocode</code> + módulos em <code>/usr/lib/teo-lang/</code> + atalho no menu de aplicativos.</p>
 <hr>
 <h1 id="parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">PARTE 2: BIBLIOTECA PADRÃO (CATÁLOGO COMPLETO POR TIPO DE COMANDO)<a class="ancora" href="#parte-2-biblioteca-padrao-catalogo-completo-por-tipo-de-comando">#</a></h1>
 <p>Cada comando tem uma ficha com três campos: <strong>O que faz</strong>, <strong>Como usar</strong>, <strong>Onde usar</strong>.</p>
