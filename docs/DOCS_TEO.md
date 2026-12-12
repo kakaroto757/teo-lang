@@ -597,6 +597,7 @@ Cada comando tem uma ficha com três campos: **O que faz**, **Como usar**, **Ond
 ### Compilador standalone (`--build`)
 - **O que faz:** `python teo.py --build meu_app.teo [--saida=nome]` empacota o interpretador Téo + o script (e arquivos irmãos `.teo`/`.html`/`.png`/`.txt`/`.json`/`.wav`/`.mp3`/`.csv`) num **executável único** em `~/teo/dist/<nome>`, pronto para rodar como `./dist/<nome>` em qualquer máquina com Python 3.
 - **Como usar:** botão **Gerar Executável** no Téo Code, ou a flag `--build` no terminal.
+- **Executáveis dos apps (v1.2.2):** `python3 criar_executaveis.py` gera `dist/TeoCode` (TEO CODE + interpretador embutidos; o botão Rodar usa o modo interno `--teo-run`), `dist/TeoESP32` (ESP32 virtual) e o pacote Windows `dist/Teo-Windows.zip` (`.bat` de dois cliques + `.pyz`). Na release do GitHub também vão os `.exe` Windows x86-64 (`TeoCode.exe` janela GUI e `TeoESP32.exe` console, via PyInstaller — o tkinter/Tcl precisa ser coletado com `--collect-all tkinter` e `--add-data` das pastas `tcl8.6`/`tk8.6`, senão a GUI morre com "Can't find a usable init.tcl").
 - **Onde usar:** distribuir um app Téo sem precisar instalar a linguagem.
 
 

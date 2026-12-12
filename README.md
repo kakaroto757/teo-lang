@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.2.1-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.2.2-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -24,6 +24,13 @@
 > — a referência completa dos 142 comandos por categoria (com exemplos, busca e
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
+
+## Novidades da v1.2.2 — executáveis Windows de verdade
+
+- **`TeoCode.exe` e `TeoESP32.exe` anexados à release** — executáveis Windows
+  x86-64 de arquivo único (PyInstaller): dois cliques e o TEO CODE abre,
+  sem precisar instalar nada. Corrigido o empacotamento do tkinter/Tcl no exe
+  e o modo `--teo-run` do executável.
 
 ## Novidades da v1.2.1 — Téo em todo lugar
 

@@ -28,6 +28,14 @@ import signal
 import tempfile
 import subprocess
 import sys
+
+# Executável único: --teo-run roda o interpretador SEM abrir a IDE e sem
+# depender de tkinter (por isso antes do import da GUI, aqui em cima).
+if len(sys.argv) > 1 and sys.argv[1] == "--teo-run":
+    import teo as _teo_run_mod
+
+    raise SystemExit(_teo_run_mod.main([sys.argv[0]] + sys.argv[2:]))
+
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -1633,4 +1641,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # Executável único (TeoCode.exe/.zipapp): o botão Rodar chama o próprio
+    # executável com --teo-run; aqui viramos interpretador em vez de abrir a IDE.
+    if len(sys.argv) > 1 and sys.argv[1] == "--teo-run":
+        import teo
+        raise SystemExit(teo.main([sys.argv[0]] + sys.argv[2:]))
     main()
