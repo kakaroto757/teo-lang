@@ -1,6 +1,6 @@
 # Mantenedor: kakaroto757 — Téo (TEO CODE + interpretador)
 pkgname=teo-lang
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc="Linguagem de programação direta + TEO CODE (IDE)"
 arch=('any')

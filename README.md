@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.6.1-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.6.2-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -30,6 +30,13 @@
 > — a referência completa dos 123 comandos por categoria (com exemplos, busca e
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
+
+## Novidades da v1.6.2 — Ollama com erro de verdade
+
+- O cliente Ollama agora trata `HTTPError` separadamente: quando o servidor
+  responde erro (ex.: modelo inexistente no `baixar_modelo:`), a mensagem
+  mostra o motivo real vindo do servidor (`pull model manifest: file does
+  not exist`) em vez do genérico "não respondeu".
 
 ## Novidades da v1.6.1 — caça aos bugs
 

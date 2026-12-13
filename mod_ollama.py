@@ -71,6 +71,18 @@ def _pedido(caminho: str, corpo: dict | None = None, timeout: float = 120) -> di
     try:
         with urllib.request.urlopen(pedido, timeout=timeout) as resp:
             bruto = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        # Servidor respondeu (404 modelo inexistente, 400 pedido ruim...):
+        # mostra a mensagem dele em vez de dizer que não respondeu.
+        detalhe = ""
+        try:
+            detalhe = str(json.loads(
+                exc.read().decode("utf-8") or "{}").get("error", ""))
+        except (ValueError, AttributeError):
+            pass
+        raise ErroOllama(
+            f"o Ollama respondeu erro ({exc.code} em {_host}): "
+            f"{detalhe or exc.reason}") from exc
     except urllib.error.URLError as exc:
         raise ErroOllama(
             f"o Ollama não respondeu em {_host} — ele está rodando? "

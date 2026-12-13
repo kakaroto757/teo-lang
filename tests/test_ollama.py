@@ -83,6 +83,20 @@ class TesteOllamaMock(unittest.TestCase):
         corpo2 = json.loads(self.chamadas[-1].data)
         self.assertEqual(len(corpo2["messages"]), 1)
 
+    def test_erro_http_mostra_mensagem_do_servidor(self):
+        import io
+        import urllib.error
+        erro_http = urllib.error.HTTPError(
+            "http://localhost:11434/api/pull", 404, "Not Found", {},
+            fp=io.BytesIO(json.dumps(
+                {"error": "model 'x:9' not found"}).encode("utf-8")))
+        with mock.patch("mod_ollama.urllib.request.urlopen",
+                        side_effect=erro_http):
+            with self.assertRaises(mod_ollama.ErroOllama) as ctx:
+                mod_ollama.baixar_modelo("x:9")
+        self.assertIn("not found", str(ctx.exception))
+        self.assertNotIn("não respondeu", str(ctx.exception))
+
     def test_programa_teo_completo(self):
         saida = rodar(
             'ollama: "qwen2.5:3b"\n'
