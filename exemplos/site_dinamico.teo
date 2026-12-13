@@ -1,0 +1,34 @@
+Site dinâmico em Téo - o "PHP do Téo"
+Servidor com rotas ligadas a funções, parâmetros GET/POST,
+resposta HTML ou JSON automática e template de arquivo HTML.
+
+servidor: 8090
+
+var: visitas = 0
+
+func: inicio
+    calc: visitas + 1 -> visitas
+    var: titulo = "Site Dinâmico Téo"
+    pagina: "pagina_exemplo.html"
+fim
+
+func: perfil
+    param: "nome" -> nome
+    se: nome == ""
+        responder: "<h1>Olá, visitante!</h1><p>Use /perfil?nome=SeuNome</p>"
+    senao:
+        responder: "<h1>Olá {nome}!</h1>"
+    fim
+fim
+
+func: hora_api
+    horas: -> agora
+    juntar: "{\"agora\": \"", agora, "\"}" -> dados_json
+    responder: dados_json
+fim
+
+rota: "/" -> inicio
+rota: "/perfil" -> perfil
+rota: "/api/hora" -> hora_api
+
+esc tel: "Abra http://localhost:8090 no navegador."

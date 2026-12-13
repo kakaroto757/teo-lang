@@ -1,0 +1,47 @@
+Matemática, listas, erros e JSON no Téo
+Testa calc:, tamanho:, listas com para_cada:, tentar:/se_falhar: e web: + json_ler:.
+
+var: vida = 100
+var: dano = 30
+calc: (vida - dano) / 2 -> metade
+esc: "metade da vida: {metade}"
+
+var: preco = 10
+var: quantidade = 3
+var: total = preco * quantidade
+esc: "total direto no var: {total}"
+
+esc: calc: 10 + 5 * 2
+esc: calc: raiz(81) + abs(-2)
+esc: calc: 2 ^ 10
+
+ler: "senha:" -> senha
+se: tamanho: senha >= 8
+    esc: "senha forte"
+senao:
+    esc: "senha curta"
+fim
+
+lista: compras = ["arroz", "feijao"]
+add: compras <- "cafe"
+esc: "primeiro item:"
+esc: pegar: compras, 0
+para_cada: item em compras
+    esc: item
+fim
+
+tentar:
+    abr: "arquivo_que_nao_existe.txt" -> conteudo
+se_falhar:
+    esc: "erro tratado: {erro}"
+fim
+
+tentar:
+    calc: 10 / 0 -> resultado
+se_falhar:
+    esc: "divisao por zero tratada"
+fim
+
+web: "https://economia.awesomeapi.com.br/json/last/USD-BRL" -> cotacao
+json_ler: cotacao, "USDBRL.bid" -> dolar
+esc: "Dólar hoje: R$ {dolar}"

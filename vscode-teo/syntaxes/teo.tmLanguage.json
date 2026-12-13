@@ -1,0 +1,95 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Téo",
+  "scopeName": "source.teo",
+  "patterns": [
+    { "include": "#variavel" },
+    { "include": "#funcao" },
+    { "include": "#controle" },
+    { "include": "#comando" },
+    { "include": "#chamada" },
+    { "include": "#comentario" },
+    { "include": "#string_dupla" },
+    { "include": "#string_simples" },
+    { "include": "#estilo" },
+    { "include": "#palavras" },
+    { "include": "#numeros" },
+    { "include": "#operadores" }
+  ],
+  "repository": {
+    "variavel": {
+      "match": "^\\s*(var)\\s*(:)\\s*([A-Za-zÀ-ÖØ-öø-ÿ_][A-Za-zÀ-ÖØ-öø-ÿ0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.control.teo" },
+        "2": { "name": "punctuation.separator.colon.teo" },
+        "3": { "name": "variable.other.teo" }
+      }
+    },
+    "funcao": {
+      "match": "^\\s*(func)\\s*(:)\\s*([A-Za-zÀ-ÖØ-öø-ÿ_][A-Za-zÀ-ÖØ-öø-ÿ0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.control.teo" },
+        "2": { "name": "punctuation.separator.colon.teo" },
+        "3": { "name": "entity.name.function.teo" }
+      }
+    },
+    "controle": {
+      "match": "^\\s*(fim)\\s*$",
+      "captures": {
+        "1": { "name": "keyword.control.teo" }
+      }
+    },
+    "comando": {
+      "match": "^\\s*(ler|se|senao|rep|esc\\s+tel|esc\\s+jan|esc|sty|img|bot|serv|rota_arq|rota|sys|sal|abr|apa|esp|ale|ocu|lim|som|not|web)\\s*(:)(?=\\s|$)",
+      "captures": {
+        "1": { "name": "keyword.control.teo" },
+        "2": { "name": "punctuation.separator.colon.teo" }
+      }
+    },
+    "chamada": {
+      "match": "^\\s*([a-zà-öø-ÿ_][a-zà-öø-ÿ0-9_]*)\\s*$",
+      "captures": {
+        "1": { "name": "entity.name.function.teo" }
+      }
+    },
+    "comentario": {
+      "match": "^\\s*.+$",
+      "name": "comment.line.natural.teo"
+    },
+    "string_dupla": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.teo",
+      "patterns": [
+        { "match": "\\\\.", "name": "constant.character.escape.teo" }
+      ]
+    },
+    "string_simples": {
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.teo",
+      "patterns": [
+        { "match": "\\\\.", "name": "constant.character.escape.teo" }
+      ]
+    },
+    "estilo": {
+      "match": "\\b(cor|fundo|tamanho)\\s*(=)",
+      "captures": {
+        "1": { "name": "variable.parameter.teo" },
+        "2": { "name": "keyword.operator.assignment.teo" }
+      }
+    },
+    "palavras": {
+      "match": "\\b(enquanto|True|False|None|and|or|not)\\b",
+      "name": "keyword.control.teo"
+    },
+    "numeros": {
+      "match": "\\b\\d+(?:\\.\\d+)?\\b",
+      "name": "constant.numeric.teo"
+    },
+    "operadores": {
+      "match": "(->|<-|\\.\\.|==|!=|<=|>=|<|>|=|\\+|\\-|\\*|/)",
+      "name": "keyword.operator.teo"
+    }
+  }
+}

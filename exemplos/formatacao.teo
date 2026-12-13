@@ -1,0 +1,16 @@
+Formatação na Téo: posição e fonte dos elementos
+Mesmos comandos valem na janela (GUI) — e no site, dentro do front:.
+
+sty: cor="branco", fundo="azul", tamanho=24
+formatar: posicao="centro", fonte="DejaVu Serif", estilo="negrito"
+esc jan: "Título centralizado, serifado e em negrito"
+
+posicao: direita
+fonte: "DejaVu Mono"
+esc jan: "texto na direita, fonte mono"
+
+fmt: posicao="esquerda", tamanho=14
+esc jan: "de volta à esquerda, menor"
+
+pos: centro
+esc jan: "abreviação pos: também funciona"

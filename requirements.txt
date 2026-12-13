@@ -1,0 +1,7 @@
+# Dependências do projeto Téo
+#
+# O núcleo da linguagem (teo.py e módulos) usa SOMENTE a biblioteca padrão
+# do Python — nenhuma dependência obrigatória.
+#
+# Opcionais (instale só se for usar o recurso):
+Pillow>=10.0        # imagens JPG/WEBP na interface gráfica (GUI)

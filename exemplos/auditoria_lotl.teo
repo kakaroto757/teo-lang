@@ -1,0 +1,39 @@
+Auditoria LotL em Téo - checagem completa do sistema em uma passada
+Portas abertas, processos, permissoes criticas e resumo do host.
+
+sistema: -> info
+esc: "== sistema =="
+esc: info
+
+portas: -> abertas
+esc: "== portas abertas =="
+para_cada: linha em abertas
+    esc: linha
+fim
+
+processos: "python" -> procs
+filtrar: procs, "teo" -> filtrados
+esc: "== processos python do teo =="
+para_cada: linha em filtrados
+    esc: linha
+fim
+
+permissoes: "/etc/passwd" -> perm_senha
+esc: "passwd: {perm_senha}"
+permissoes: "auditoria_lotl.teo" -> perm_proprio
+esc: "este script: {perm_proprio}"
+
+env: "HOME" -> casa
+esc: "home: {casa}"
+
+buscar_arq: ".", "*.teo" -> encontrados
+esc: "arquivos .teo por aqui:"
+esc: encontrados
+
+pipe: "df -h / | tail -1" -> disco
+esc: "disco raiz: {disco}"
+
+coluna: disco, 5 -> montagem
+esc: "montado em: {montagem}"
+
+esc: "fim da auditoria. Console interativo: python teo.py --repl"

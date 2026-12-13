@@ -1,0 +1,19 @@
+Relógio do Téo
+No front: o horas: vira relógio ao vivo no navegador.
+No back: o horas: busca a hora do servidor para responder.
+
+site: "Relógio Téo" porta=8083
+
+front:
+    titulo: "Que horas são?"
+    horas:
+    texto: "O relógio acima atualiza sozinho, segundo a segundo."
+    botao: "Perguntar ao servidor" -> ver_horas
+fim
+
+back:
+    func: ver_horas
+        horas: -> agora
+        responder: "O servidor diz: agora são {agora}"
+    fim
+fim

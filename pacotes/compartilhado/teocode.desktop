@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=TEO CODE
+GenericName=Linguagem Téo — IDE
+Comment=Editor e interpretador da linguagem Téo
+Exec=teocode
+Icon=teocode
+Terminal=false
+Categories=Development;IDE;
+Keywords=teo;linguagem;programação;ide;

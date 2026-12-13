@@ -1,0 +1,6 @@
+front:
+    titulo: "Site Separado"
+    texto: "Este front está num arquivo separado, só com a parte visual."
+    campo: "Seu nome" -> nome
+    botao: "Saudar" -> saudar
+fim

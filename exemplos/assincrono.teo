@@ -1,0 +1,14 @@
+Bisíncrono no Téo
+O padrão é síncrono, mas o assinc: roda em segundo plano.
+
+esc: "1 inicio (sincrono)"
+assinc: esp: 2
+esc: "2 continua sem esperar os 2 segundos"
+assinc:
+    esc: "3 bloco assincrono comeca"
+    esp: 1
+    esc: "4 bloco assincrono termina"
+fim
+sinc: esc: "5 sinc explicito, na hora"
+termine:
+esc: "6 fim (o termine esperou o assinc:)"

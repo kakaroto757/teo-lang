@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téo v1.0.1 — Novidades</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+        h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+        h2 { color: #79c0ff; margin-top: 30px; }
+        code { background: #161b22; border: 1px solid #30363d; border-radius: 6px;
+               padding: 1px 6px; color: #e5c07b; }
+        pre { background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+              padding: 14px; overflow-x: auto; }
+        pre code { background: none; border: none; padding: 0; }
+        table { border-collapse: collapse; width: 100%; margin: 14px 0; }
+        th, td { border: 1px solid #30363d; padding: 7px 10px; text-align: left; }
+        th { background: #161b22; color: #79c0ff; }
+        a { color: #58a6ff; }
+        .voltar { display: inline-block; margin-bottom: 18px; text-decoration: none; }
+        .badge { background: #238636; color: #fff; border-radius: 10px;
+                 padding: 1px 10px; font-size: 0.8em; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <a class="voltar" href="index.html">← Blog da Téo</a> ·
+    <a class="voltar" href="DOCS_TEO.html">Documentação completa</a>
+
+    <h1>Téo v1.0.1 <span class="badge">NOVIDADES</span></h1>
+    <p>Dezembro de 2026 — a atualização que deixa a linguagem ainda mais próxima da língua falada,
+       e o site organizado em vários arquivos que se complementam sozinhos.</p>
+
+    <h2>📁 Arquivos complementares na mesma pasta</h2>
+    <p>Agora você pode separar o site em arquivos vizinhos <strong>sem precisar de <code>importar:</code></strong>:
+       o <code>front:</code> num arquivo, o <code>back:</code> com as funções em outro — contanto que
+       estejam na <strong>mesma pasta</strong>, eles se complementam automaticamente ao rodar.</p>
+    <pre><code># index.teo
+site: "Loja"
+front:
+    titulo: "Loja do bairro"
+    botao: "Comprar" -&gt; comprar
+fim
+
+# back.teo (na mesma pasta, sem importar: nada)
+back:
+    func: comprar
+        responder: "pedido feito!"
+    fim
+fim</code></pre>
+    <p>Arquivo em outra pasta não entra sozinho — para esses casos, <code>importar:</code>/<code>rodar:</code>
+       explícitos continuam valendo.</p>
+
+    <h2>🔤 Comandos por extenso (desabreviados)</h2>
+    <p>Todos os comandos ganharam o <strong>nome completo em português</strong> — e o painel do
+       TEO CODE já mostra e insere a forma completa. As abreviações antigas continuam funcionando
+       (compatibilidade total com seus programas já escritos). São 67 pares:</p>
+    <table>
+        <tr><th>Forma completa (nova)</th><th>Comando</th></tr>
+        <tr><td><code>abra:</code></td><td><code>abr:</code></td></tr>
+        <tr><td><code>adicionar:</code></td><td><code>add:</code></td></tr>
+        <tr><td><code>aleatorio:</code></td><td><code>ale:</code></td></tr>
+        <tr><td><code>aleatório:</code></td><td><code>ale:</code></td></tr>
+        <tr><td><code>ambiente:</code></td><td><code>env:</code></td></tr>
+        <tr><td><code>apague:</code></td><td><code>apa:</code></td></tr>
+        <tr><td><code>assincrono:</code></td><td><code>assinc:</code></td></tr>
+        <tr><td><code>assíncrono:</code></td><td><code>assinc:</code></td></tr>
+        <tr><td><code>bloqueie:</code></td><td><code>bloq:</code></td></tr>
+        <tr><td><code>bot_telegram:</code></td><td><code>bot_tel:</code></td></tr>
+        <tr><td><code>buscar_arquivo:</code></td><td><code>buscar_arq:</code></td></tr>
+        <tr><td><code>busque:</code></td><td><code>buscar:</code></td></tr>
+        <tr><td><code>calcule:</code></td><td><code>calc:</code></td></tr>
+        <tr><td><code>capture:</code></td><td><code>cap:</code></td></tr>
+        <tr><td><code>clique:</code></td><td><code>cli:</code></td></tr>
+        <tr><td><code>corte:</code></td><td><code>cortar:</code></td></tr>
+        <tr><td><code>criar_programa:</code></td><td><code>criar_prog:</code></td></tr>
+        <tr><td><code>criptografe:</code></td><td><code>crip:</code></td></tr>
+        <tr><td><code>digite:</code></td><td><code>dig:</code></td></tr>
+        <tr><td><code>divida:</code></td><td><code>dividir:</code></td></tr>
+        <tr><td><code>escreva:</code></td><td><code>esc:</code></td></tr>
+        <tr><td><code>escreva na janela:</code></td><td><code>esc jan:</code></td></tr>
+        <tr><td><code>escreva no terminal:</code></td><td><code>esc tel:</code></td></tr>
+        <tr><td><code>espere:</code></td><td><code>esp:</code></td></tr>
+        <tr><td><code>estilo:</code></td><td><code>sty:</code></td></tr>
+        <tr><td><code>executar:</code></td><td><code>sys:</code></td></tr>
+        <tr><td><code>execute:</code></td><td><code>exec:</code></td></tr>
+        <tr><td><code>fatie:</code></td><td><code>fatiar:</code></td></tr>
+        <tr><td><code>frente:</code></td><td><code>front:</code></td></tr>
+        <tr><td><code>funcao:</code></td><td><code>func:</code></td></tr>
+        <tr><td><code>fundo:</code></td><td><code>back:</code></td></tr>
+        <tr><td><code>função:</code></td><td><code>func:</code></td></tr>
+        <tr><td><code>grave:</code></td><td><code>gravar:</code></td></tr>
+        <tr><td><code>hash do arquivo:</code></td><td><code>hash_arq:</code></td></tr>
+        <tr><td><code>imagem:</code></td><td><code>img:</code></td></tr>
+        <tr><td><code>info do host:</code></td><td><code>info_host:</code></td></tr>
+        <tr><td><code>junte:</code></td><td><code>juntar:</code></td></tr>
+        <tr><td><code>leia:</code></td><td><code>ler:</code></td></tr>
+        <tr><td><code>limpe:</code></td><td><code>lim:</code></td></tr>
+        <tr><td><code>limpe_o_texto:</code></td><td><code>limpar_texto:</code></td></tr>
+        <tr><td><code>mova:</code></td><td><code>mov:</code></td></tr>
+        <tr><td><code>navegue:</code></td><td><code>nav:</code></td></tr>
+        <tr><td><code>notifique:</code></td><td><code>not:</code></td></tr>
+        <tr><td><code>oculto:</code></td><td><code>ocu:</code></td></tr>
+        <tr><td><code>parametro:</code></td><td><code>param:</code></td></tr>
+        <tr><td><code>parâmetro:</code></td><td><code>param:</code></td></tr>
+        <tr><td><code>pegue:</code></td><td><code>pegar:</code></td></tr>
+        <tr><td><code>permissões:</code></td><td><code>permissoes:</code></td></tr>
+        <tr><td><code>pressione:</code></td><td><code>tec:</code></td></tr>
+        <tr><td><code>página:</code></td><td><code>pagina:</code></td></tr>
+        <tr><td><code>redirecione:</code></td><td><code>red:</code></td></tr>
+        <tr><td><code>repita:</code></td><td><code>rep:</code></td></tr>
+        <tr><td><code>responda:</code></td><td><code>resp:</code></td></tr>
+        <tr><td><code>rode:</code></td><td><code>rodar:</code></td></tr>
+        <tr><td><code>rota_arquivo:</code></td><td><code>rota_arq:</code></td></tr>
+        <tr><td><code>salve:</code></td><td><code>sal:</code></td></tr>
+        <tr><td><code>serviços:</code></td><td><code>servicos:</code></td></tr>
+        <tr><td><code>sessao:</code></td><td><code>ses:</code></td></tr>
+        <tr><td><code>sessão:</code></td><td><code>ses:</code></td></tr>
+        <tr><td><code>sincrono:</code></td><td><code>sinc:</code></td></tr>
+        <tr><td><code>substitua:</code></td><td><code>substituir:</code></td></tr>
+        <tr><td><code>surgir:</code></td><td><code>spawn:</code></td></tr>
+        <tr><td><code>síncrono:</code></td><td><code>sinc:</code></td></tr>
+        <tr><td><code>troque:</code></td><td><code>trocar:</code></td></tr>
+        <tr><td><code>variavel:</code></td><td><code>var:</code></td></tr>
+        <tr><td><code>varredura_rede:</code></td><td><code>rede_scan:</code></td></tr>
+        <tr><td><code>webhook:</code></td><td><code>whk:</code></td></tr>
+    </table>
+
+    <h2>🌐 Site da documentação no GitHub Pages</h2>
+    <p>Esta página faz parte do site oficial em
+       <a href="https://kakaroto757.github.io/teo-lang/">kakaroto757.github.io/teo-lang</a>:
+       blog na capa, documentação completa dos 124 comandos em
+       <a href="DOCS_TEO.html"><code>DOCS_TEO.html</code></a> e esta aba de novidades da versão.</p>
+
+    <h2>⬇️ Como pegar a v1.0.1</h2>
+    <pre><code>git clone https://github.com/kakaroto757/teo-lang.git
+python teo.py exemplos/site_dinamico.teo</code></pre>
+    <p>Ou baixe o <a href="https://github.com/kakaroto757/teo-lang/releases/tag/v1.0.1">.zip/.tar.gz da Release v1.0.1</a>.</p>
+
+    <p><a href="index.html">← Voltar ao blog</a></p>
+</body>
+</html>

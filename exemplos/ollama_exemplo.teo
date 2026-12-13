@@ -1,0 +1,15 @@
+Conversa com um modelo local do Ollama (precisa do Ollama rodando: `ollama serve`).
+Troque o modelo pelo que você tem instalado (`ollama list` mostra os seus).
+
+ollama: "qwen2.5:3b"
+
+modelos:
+
+perguntar: "Escreva um haicai de duas linhas sobre o Arch Linux" -> resp
+esc: resp
+
+chat: "Meu nome é Davi e tenho 12 anos" -> r1
+esc: r1
+
+chat: "Qual é o meu nome e quantos anos tenho?" -> r2
+esc: r2
