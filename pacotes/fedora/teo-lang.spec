@@ -1,5 +1,5 @@
 Name:           teo-lang
-Version:        1.6.0
+Version:        1.6.1
 Release:        1%{?dist}
 Summary:        Linguagem de programação direta + TEO CODE (IDE)
 License:        MIT
@@ -37,6 +37,9 @@ install -Dm644 imagens/teo-logo.png %{buildroot}/usr/share/pixmaps/teocode.png
 %doc README.md
 
 %changelog
+* Sun Dec 13 2026 kakaroto757 - 1.6.1-1
+- Suite de testes ampliada (fuzz de formas inesperadas)
+
 * Sun Dec 13 2026 kakaroto757 - 1.6.0-1
 - Projeto enxuto: foco no núcleo (123 comandos)
 

@@ -4,7 +4,7 @@
 
 # Téo — Linguagem de Programação
 
-![Versão](https://img.shields.io/badge/versão-1.6.0-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
+![Versão](https://img.shields.io/badge/versão-1.6.1-blue) [![Última release](https://img.shields.io/github/v/release/kakaroto757/teo-lang)](https://github.com/kakaroto757/teo-lang/releases/latest) ![Python](https://img.shields.io/badge/Python-3.10%2B-informational) ![Licença](https://img.shields.io/badge/Licença-MIT-green)
 
 <p align="center">
   ⬇️ <strong><a href="https://github.com/kakaroto757/teo-lang/releases/latest">Baixar a última versão (Release)</a></strong>
@@ -30,6 +30,16 @@
 > — a referência completa dos 123 comandos por categoria (com exemplos, busca e
 > as novidades da v1.0.3); o mesmo conteúdo em Markdown está em
 > [`docs/DOCS_TEO.md`](docs/DOCS_TEO.md).
+
+## Novidades da v1.6.1 — caça aos bugs
+
+- **Fuzz completo nos 123 comandos** (475 execuções de formas inesperadas —
+  tipos errados, negativos, índices fora da lista, arquivos inexistentes):
+  **nenhum traceback vazou**; todo erro vira `Erro Téo: linha N: ...` limpo.
+- **TEO CODE verificado por dentro:** painel/ghost/destaque consistentes com
+  o interpretador, Rodar e Modo Hacker exercitados de verdade.
+- Novo `tests/test_fuzz.py` na suíte (47 testes) pra travar regressão.
+- Nenhum comando ou sintaxe mudou — só testes.
 
 ## Novidades da v1.6.0 — projeto enxuto
 
